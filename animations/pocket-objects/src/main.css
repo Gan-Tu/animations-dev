@@ -599,7 +599,8 @@ main {
   position: relative;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 8px;
+  padding-inline: 14px;
   height: 44px;
   font-size: clamp(14px, 4.2vw, 16px);
   font-weight: 600;
@@ -630,7 +631,7 @@ main {
     display: none;
   }
 }
-@media (max-width: 830px) {
+@media (max-width: 1180px) {
   .single #switcher {
     display: none;
   }

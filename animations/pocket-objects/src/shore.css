@@ -1,0 +1,118 @@
+#paper,
+#island {
+  background: #e9ebed;
+  touch-action: none;
+  color: #090909;
+  font-family: Inter, system-ui, sans-serif;
+}
+#paper button,
+#paper canvas,
+#island canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+#paper button {
+  outline-offset: -10px;
+}
+#paper p {
+  margin: 64px 22px;
+  font-size: 55px;
+  line-height: 1.08;
+  font-weight: 820;
+  letter-spacing: -2px;
+  word-spacing: 3px;
+  white-space: pre-line;
+}
+#island {
+  background: #035872;
+  color: white;
+  text-shadow: 0 1px 6px #00203766;
+}
+#island h2,
+#island p {
+  position: relative;
+  margin: 72px 21px 0;
+  font-size: 37px;
+  font-weight: 720;
+  letter-spacing: -1.7px;
+}
+#island p {
+  margin-top: 5px;
+  font-size: 17px;
+  font-weight: 470;
+  letter-spacing: -0.4px;
+}
+#island input {
+  position: absolute;
+  bottom: 32px;
+  left: 12px;
+  width: 376px;
+  height: 116px;
+  margin: 0;
+  cursor: grab;
+  opacity: 0;
+  touch-action: none;
+}
+#island input:active {
+  cursor: grabbing;
+}
+#island:has(input:focus-visible)::after {
+  content: '';
+  position: absolute;
+  inset: auto 12px 32px;
+  height: 116px;
+  border: 2px solid #fff;
+  border-radius: 24px;
+  pointer-events: none;
+}
+
+/* The switches light the entire page, including the area behind the player. */
+body.farm:is([data-scene='solar'], [data-scene='match']) .stage .device.pasture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+#solar,
+#match {
+  height: 100%;
+  aspect-ratio: auto;
+}
+body.farm[data-scene='match'],
+body.farm[data-scene='solar'][data-night='true'] {
+  --ink: #fff9eb;
+  --paper: #101426 !important;
+  color-scheme: dark;
+}
+body:is([data-scene='solar'], [data-scene='match']) :is(.toolbar, .player-nav) {
+  text-shadow: 0 1px 4px var(--paper);
+}
+body:is([data-scene='solar'], [data-scene='match']) button {
+  text-shadow: inherit;
+}
+body.farm[data-scene='match'] .pasture .hint {
+  text-shadow:
+    0 1px 4px #080919,
+    0 0 3px #080919,
+    0 0 7px #080919;
+}
+body:is([data-scene='solar'], [data-scene='match']) .toolbar {
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  border-radius: 16px;
+  padding-inline: 6px;
+  box-shadow: 0 0 18px 4px color-mix(in srgb, var(--paper) 65%, transparent);
+}
+@media (min-width: 1181px) and (max-width: 1330px) {
+  .player-nav #switcher button {
+    padding-inline: 11px;
+  }
+}
+@media (max-width: 850px) {
+  body:not(.single) .player-nav .back span {
+    display: none;
+  }
+}

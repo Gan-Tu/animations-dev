@@ -5,6 +5,7 @@ import './tea.css';
 import './pills.css';
 import './claw.css';
 import './camera.css';
+import './shore.css';
 const get = (id) => document.getElementById(id);
 const picker = setupPicker(demos, (index) => navigate(index, false));
 const field = get('field');
@@ -208,11 +209,15 @@ const factories = [
   async () => (await import('./pills.js')).createPills(get('organizer'), opts(1)),
   async () => (await import('./camera.js')).createCamera(get('camera'), opts(2)),
   async () => (await import('./claw.js')).createClaw(get('claw'), opts(3)),
-  async () => (await import('./sheep.js')).createSheep(get('flock'), opts(4)),
-  async () => (await import('./good-boy.js')).createGoodBoy(get('dog'), opts(5)),
-  async () => (await import('./sushi.js')).createSushi(get('sushi'), opts(6)),
-  async () => (await import('./ufo.js')).createUfo(get('ufo'), opts(7)),
-  async () => (await import('./laundry.js')).createLaundry(get('laundry'), opts(8)),
+  async () => (await import('./paper.js')).createPaper(get('paper'), opts(4)),
+  async () => (await import('./island.js')).createIsland(get('island'), opts(5)),
+  async () => (await import('./switch.js')).createSwitch(get('solar'), opts(6)),
+  async () => (await import('./switch.js')).createSwitch(get('match'), opts(7)),
+  async () => (await import('./sheep.js')).createSheep(get('flock'), opts(8)),
+  async () => (await import('./good-boy.js')).createGoodBoy(get('dog'), opts(9)),
+  async () => (await import('./sushi.js')).createSushi(get('sushi'), opts(10)),
+  async () => (await import('./ufo.js')).createUfo(get('ufo'), opts(11)),
+  async () => (await import('./laundry.js')).createLaundry(get('laundry'), opts(12)),
 ];
 
 async function loadScene(i) {
@@ -230,7 +235,7 @@ async function loadScene(i) {
     const message = document.createElement('p');
     message.className = 'compatibility';
     message.textContent =
-      i === 0 || (demos[i].field && demos[i].field !== 'ufo')
+      i === 0 || i === 4 || i === 5 || (demos[i].field && demos[i].field !== 'ufo')
         ? 'This scene needs WebGL 2. Check hardware acceleration and reload the page.'
         : 'The scene could not load. Check your connection and reload the page.';
     device.querySelector('.scene, .field').replaceChildren(message);

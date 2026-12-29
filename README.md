@@ -1,6 +1,6 @@
 # Animations
 
-[Open the gallery](https://animations-dev-seven.vercel.app/) to explore 16 interactive animations and eight CSS exercises. Try the four illustrated objects, watch seven motion studies and take control of five animated loaders.
+[Open the gallery](https://animations-dev-seven.vercel.app/) to explore 20 interactive animations and eight CSS exercises. Try six illustrated phone scenes and two switches, watch seven motion studies and take control of five animated loaders.
 
 [![Animation gallery with a teacup, a pill organizer, an instant camera, a claw machine and the motion studies](docs/gallery.jpg)](https://animations-dev-seven.vercel.app/)
 
@@ -14,10 +14,21 @@ Choose **Try it** to take control, or drag the timeline to see how a scene moves
 | [Pill Organizer](https://animations-dev-seven.vercel.app/pill-organizer) | Tilt the case by dragging. Tap a lid to empty or refill a compartment. |
 | [Instant Camera](https://animations-dev-seven.vercel.app/instant-camera) | Frame an illustrated landscape, press the shutter, shake the print and flip it to save a PNG. |
 | [Lucky Claw](https://animations-dev-seven.vercel.app/lucky-claw) | Tap a plush or move the joystick to aim, then press **DROP**. |
+| [Paper Toss](https://animations-dev-seven.vercel.app/paper-toss) | Hold a task to crumple the paper, then release to toss it. Finish five tasks to tip out the basket. |
+| [Gull Island](https://animations-dev-seven.vercel.app/gull-island) | Drag the tide curve to uncover a sandbar, cross to the island and walk back by moonlight. |
 
-On a larger screen, use **Show pair** for [Tea & Pills](https://animations-dev-seven.vercel.app/tea-timer?pair) or [Camera & Claw](https://animations-dev-seven.vercel.app/instant-camera?pair). On phones, tap the scene name at the top to switch animations.
+On a larger screen, use **Show pair** for [Tea & Pills](https://animations-dev-seven.vercel.app/tea-timer?pair), [Camera & Claw](https://animations-dev-seven.vercel.app/instant-camera?pair) or [Paper & Tides](https://animations-dev-seven.vercel.app/paper-toss?pair). On phones, tap the scene name at the top to switch animations.
 
-The camera uses illustrated landscapes and requires no camera permissions. The timers and pill counts are simulated. Tea Timer needs WebGL 2.
+The camera uses illustrated landscapes and requires no camera permissions. The timers, pill counts, tasks and tide times are simulated. Tea Timer, Paper Toss and Gull Island need WebGL 2.
+
+## Animated switches
+
+Tap, swipe or use the arrow keys with a switch focused. Both switches use WebGL 2 and support **Full view**.
+
+| Open a demo | Try this |
+| --- | --- |
+| [Solar Switch](https://animations-dev-seven.vercel.app/solar-switch) | Collapse the sun into a black hole, then bring it back in a swirl of sparks. |
+| [Matchstick](https://animations-dev-seven.vercel.app/matchstick) | Strike the match to the right. Tap again to blow it out and watch the smoke curl away. |
 
 ## Motion studies
 
@@ -51,7 +62,7 @@ Choose **Full view** to hide the controls. The loading percentages are simulated
 
 [Runaway Sushi](https://animations-dev-seven.vercel.app/runaway-sushi?full) · [Beam Me Up](https://animations-dev-seven.vercel.app/beam-me-up?full) · [Spin Cycle](https://animations-dev-seven.vercel.app/spin-cycle?full) · [Good Boy](https://animations-dev-seven.vercel.app/good-boy?full) · [Counting Sheep](https://animations-dev-seven.vercel.app/pocket-objects/sheep.html)
 
-The loaders and illustrated objects share a player. **Space** pauses or plays the demo when a button is not focused. **R** restarts it or resets the active scene. Reduced motion starts playback paused. Counting Sheep, Good Boy, Runaway Sushi and Spin Cycle need WebGL 2.
+The loaders, illustrated objects and switches share a player. **Space** pauses or plays the demo when a button is not focused. **R** restarts it or resets the active scene. Reduced motion starts playback paused. Counting Sheep, Good Boy, Runaway Sushi and Spin Cycle need WebGL 2.
 
 ## Exercises
 
@@ -81,6 +92,8 @@ npm run dev
 Visit [localhost:3000](http://localhost:3000). See the [development guide](animations/README.md) for the source layout, tests and production build.
 
 ## Credits
+
+Paper Toss and Gull Island interpret [Rehan Ahmed’s second pair of personal apps](https://x.com/rehanxahmed/status/2137842941037338966). The switches take inspiration from [Vaishnavi’s black hole toggle](https://x.com/geekyvaishnavi/status/2137659457492627648) and [Ziang’s match](https://x.com/angzi0520/status/2137928805566308547). Gull Island uses a generated coastal illustration with real-time water and lighting.
 
 The seven motion studies are inspired by [@N01ennn’s 0toAI video](https://x.com/N01ennn/status/2137739225508221076). The lab names and logos belong to their respective owners.
 

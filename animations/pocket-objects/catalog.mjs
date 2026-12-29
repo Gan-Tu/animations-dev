@@ -1,10 +1,14 @@
-// The first four entries are phone scenes, arranged in two desktop pairs.
+// The first six entries are phone scenes, arranged in three desktop pairs.
 // The remaining scenes open on a full canvas in their own color scheme.
 export const demos = [
   { slug: 'tea-timer', name: 'Tea Timer', tab: 'Tea' },
   { slug: 'pill-organizer', name: 'Pill Organizer', tab: 'Pills' },
   { slug: 'instant-camera', name: 'Instant Camera', tab: 'Camera' },
   { slug: 'lucky-claw', name: 'Lucky Claw', tab: 'Claw' },
+  { slug: 'paper-toss', name: 'Paper Toss', tab: 'Paper' },
+  { slug: 'gull-island', name: 'Gull Island', tab: 'Tides' },
+  { slug: 'solar-switch', name: 'Solar Switch', tab: 'Solar', field: 'solar', color: '#efe7d6' },
+  { slug: 'matchstick', name: 'Matchstick', tab: 'Match', field: 'match', color: '#101220' },
   {
     slug: 'counting-sheep',
     name: 'Counting Sheep',
@@ -31,10 +35,11 @@ export const studies = [
 
 // Share the homepage order with both mobile pickers. Desktop keyboard shortcuts
 // and the two-device pairing still follow the order of their own player.
-const [tea, pills, camera, claw, sheep, dog, sushi, ufo, laundry] = demos
+const [tea, pills, camera, claw, paper, island, solar, match, sheep, dog, sushi, ufo, laundry] = demos
 const [passes, path, books, float, boxes, assembly, network] = studies
 export const galleryRows = [
   ['phone', [tea, pills, camera, claw]],
+  ['phone', [paper, island, solar, match]],
   ['scene', [passes, books, network]],
   ['compact', [path, float, boxes, assembly]],
   ['scene', [sushi, ufo, laundry]],

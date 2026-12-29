@@ -2,7 +2,7 @@
 
 [Live gallery](https://animations-dev-seven.vercel.app/) · [Demo links and controls](../README.md)
 
-The Next.js App Router serves the gallery and the original exercises. The gallery shows still previews of 16 animations. Next.js rewrites each scene URL to one of two standalone players built with esbuild. The seven motion studies share a player with a **Play all** sequence. The nine original demos use a player with a seekable timeline. Each player loads in its own document when a visitor opens a scene.
+The Next.js App Router serves the gallery and the original exercises. The gallery shows still previews of 20 animations. Next.js rewrites each scene URL to one of two standalone players built with esbuild. The seven motion studies share a player with a **Play all** sequence. The other 13 demos use a player with a seekable timeline. Each player loads in its own document when a visitor opens a scene.
 
 ## Commands
 
@@ -20,12 +20,12 @@ Run these commands inside `animations/` with Node.js 22 or 24 and npm.
 ## Source map
 
 - [Homepage](src/app/page.js) and [gallery styles](src/app/page.module.css) control the previews and exercise links.
-- [Catalog](pocket-objects/catalog.mjs) supplies the names and slugs for the homepage, [route configuration](next.config.mjs) and players. The `studies` order sets the number keys. The first four entries in `demos` form two desktop pairs. The homepage arranges previews independently of these controls.
+- [Catalog](pocket-objects/catalog.mjs) supplies the names and slugs for the homepage, [route configuration](next.config.mjs) and players. The `studies` order sets the number keys. The first six entries in `demos` form three desktop pairs. The homepage arranges previews independently of these controls.
 - [Bundler](pocket-objects/build.mjs) writes both players, the standalone sheep loader, content-hashed assets and dependency licenses to `public/pocket-objects/`. Git ignores these generated files. The gallery thumbnails in [public/previews](public/previews/) are checked in as `<slug>.jpg`.
 
 ## Illustrated objects
 
-The [original player](pocket-objects/src/main.js) advances a seekable 12-second clock. Manual mode gives each scene its own state. The [source directory](pocket-objects/src/) holds the editable HTML, styles, JavaScript, shaders and artwork. The four illustrated objects and the five animated loaders share this player.
+The [original player](pocket-objects/src/main.js) advances a seekable 12-second clock. Manual mode gives each scene its own state. The [source directory](pocket-objects/src/) holds the editable HTML, styles, JavaScript, shaders and artwork. The six illustrated objects, two switches and five animated loaders share this player.
 
 | Scene | Implementation |
 | --- | --- |
@@ -33,6 +33,12 @@ The [original player](pocket-objects/src/main.js) advances a seekable 12-second 
 | [Pill Organizer](pocket-objects/src/pills.js) | CSS rotates the hinged lids. A fixed-step simulation moves capsules and tablets beneath them. |
 | [Instant Camera](pocket-objects/src/camera.js) | A canvas freezes the illustrated view at exposure time. The paper feeds out, develops, turns over and exports a bordered PNG. |
 | [Lucky Claw](pocket-objects/src/claw.js) | Canvas draws the cabinet and mechanical claw. Joystick position determines which toy is captured. |
+| [Paper Toss](pocket-objects/src/paper.js) | A textured sheet folds into a ball around the pointer. A [timed arc](pocket-objects/src/paper-motion.js) carries it into a tapered wire basket. |
+| [Gull Island](pocket-objects/src/island.js) | A [shader](pocket-objects/src/island.glsl) floods the sandbar and shifts the light as the [tide clock](pocket-objects/src/tide.js) advances. |
+
+## Animated switches
+
+[Solar Switch](pocket-objects/src/solar.glsl) and [Matchstick](pocket-objects/src/match.glsl) combine procedural shaders with a canvas particle layer. The [switch controller](pocket-objects/src/switch.js) and [motion functions](pocket-objects/src/switch-motion.js) drive both timeline scrubbing and manual input. Open `/solar-switch?full` or `/matchstick?full` to hide the controls.
 
 ## Motion studies
 

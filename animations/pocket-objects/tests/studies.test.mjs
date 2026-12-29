@@ -138,14 +138,23 @@ for (const [w, h] of [
   });
 }
 
-test('Both pickers and the gallery lead with the four objects, then the seven effects and five loaders', async () => {
+test('Both pickers and the gallery lead with the objects and switches, then studies and loaders', async () => {
   const rows = galleryRows.flatMap(([, entries]) => entries);
   assert.deepEqual(
-    rows.slice(0, 4).map(({ slug }) => slug),
-    ['tea-timer', 'pill-organizer', 'instant-camera', 'lucky-claw'],
+    rows.slice(0, 8).map(({ slug }) => slug),
+    [
+      'tea-timer',
+      'pill-organizer',
+      'instant-camera',
+      'lucky-claw',
+      'paper-toss',
+      'gull-island',
+      'solar-switch',
+      'matchstick',
+    ],
   );
-  assert.deepEqual(new Set(rows.slice(4, 11)), new Set(studies));
-  assert.deepEqual(new Set(rows.slice(11)), new Set(demos.filter((entry) => entry.field)));
+  assert.deepEqual(new Set(rows.slice(8, 15)), new Set(studies));
+  assert.deepEqual(new Set(rows.slice(15)), new Set(demos.slice(8)));
   assert.equal(rows.length, new Set(rows).size);
   for (const { slug } of rows) {
     await access(new URL('../../public/previews/' + slug + '.jpg', import.meta.url));
