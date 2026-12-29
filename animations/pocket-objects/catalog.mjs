@@ -17,3 +17,26 @@ export const demos = [
   { slug: 'beam-me-up', name: 'Beam Me Up', tab: 'UFO', field: 'ufo', color: '#141930' },
   { slug: 'spin-cycle', name: 'Spin Cycle', tab: 'Wash', field: 'laundry', color: '#e0eef5' },
 ]
+
+// These full-screen studies share a continuous motion player and an optional reel.
+export const studies = [
+  { slug: 'swinging-passes', name: 'Swinging Passes', tab: 'Passes' },
+  { slug: 'isometric-path', name: 'Isometric Path', tab: 'Path' },
+  { slug: 'bookshelf', name: 'Bookshelf', tab: 'Books' },
+  { slug: 'floating-cards', name: 'Floating Cards', tab: 'Float' },
+  { slug: 'unboxing', name: 'Unboxing', tab: 'Boxes' },
+  { slug: 'assembly', name: 'Assembly', tab: 'Assembly' },
+  { slug: 'network', name: 'Network', tab: 'Network' },
+]
+
+// Share the homepage order with both mobile pickers. Desktop keyboard shortcuts
+// and the two-device pairing still follow the order of their own player.
+const [tea, pills, camera, claw, sheep, dog, sushi, ufo, laundry] = demos
+const [passes, path, books, float, boxes, assembly, network] = studies
+export const galleryRows = [
+  ['phone', [tea, pills, camera, claw]],
+  ['scene', [passes, books, network]],
+  ['compact', [path, float, boxes, assembly]],
+  ['scene', [sushi, ufo, laundry]],
+  ['wide', [dog, sheep]],
+]

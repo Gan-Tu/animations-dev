@@ -1,35 +1,118 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { demos } from '../../pocket-objects/catalog.mjs'
+import { galleryRows } from '../../pocket-objects/catalog.mjs'
 import styles from './page.module.css'
 
-const [tea, pills, camera, claw, sheep, dog, sushi, ufo, laundry] = demos
-const gallery = [sushi, ufo, laundry, dog, sheep, tea, camera, claw, pills].map((demo) => ({
-  ...demo,
-  shape: demo === sheep || demo === dog ? 'wide' : demo.field ? 'scene' : 'phone',
-}))
+const gallery = galleryRows.flatMap(([shape, entries]) =>
+  entries.map(({ slug, name }) => ({ slug, name, shape }))
+)
 
 const exercises = [
   {
     href: '/stacked-cards',
     name: 'Stacked Cards',
-    icon: <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" />,
-  },
-  {
-    href: '/css-transitions',
-    name: 'CSS Transitions',
-    icon: (
-      <>
-        <path d="M4 18C13 18 10 6 20 6" />
-        <circle cx="4" cy="18" r="2" />
-        <circle cx="20" cy="6" r="2" />
-      </>
+    preview: (
+      <div className={styles.stack}>
+        <span />
+        <span />
+        <span />
+      </div>
     ),
   },
   {
-    href: '/keyframe-animations',
-    name: 'Keyframe Animations',
-    icon: <path d="m3 12 5.5-8 5.5 8-5.5 8L3 12Zm11-8 6 8-6 8" />,
+    href: '/css-transitions/simple-transform',
+    name: 'Simple Transform',
+    preview: <div className={styles.bounce} />,
+  },
+  {
+    href: '/css-transitions/card-hover',
+    name: 'Card Hover',
+    preview: (
+      <div className={styles.card}>
+        <span>
+          <span>
+            Project name
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M14 3h7v7m0-7-8 8M3 14v7h7m-7 0 8-8" />
+            </svg>
+          </span>
+        </span>
+      </div>
+    ),
+  },
+  {
+    href: '/css-transitions/download-arrow',
+    name: 'Download Arrow',
+    preview: (
+      <div className={styles.download}>
+        <span>
+          {[0, 1].map((id) => (
+            <svg key={id} viewBox="0 0 24 24" fill="none">
+              <path
+                d="M18.25 14 12 20.25 5.75 14M12 19.5V3.75"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          ))}
+        </span>
+      </div>
+    ),
+  },
+  {
+    href: '/css-transitions/toast',
+    name: 'Toast',
+    preview: (
+      <div className={styles.toast}>
+        {[0, 1].map((id) => (
+          <span key={id}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <rect x="3" y="5" width="18" height="16" rx="3" />
+              <path d="M7 2v6m10-6v6M3 11h18" />
+            </svg>
+          </span>
+        ))}
+      </div>
+    ),
+  },
+  {
+    href: '/keyframe-animations/text-reveal',
+    name: 'Text Reveal',
+    preview: (
+      <div className={styles.reveal}>
+        <span>
+          {Array.from('Animations', (letter, index) => (
+            <span key={index} style={{ '--i': index }}>{letter}</span>
+          ))}
+        </span>
+      </div>
+    ),
+  },
+  {
+    href: '/keyframe-animations/orbit-animation',
+    name: 'Orbit Animation',
+    preview: (
+      <div className={styles.orbit}>
+        <span />
+      </div>
+    ),
+  },
+  {
+    href: '/keyframe-animations/rotating-coin',
+    name: 'Rotating Coin',
+    preview: (
+      <div className={styles.coin}>
+        <span>
+          {Array.from({ length: 9 }, (_, index) => (
+            <span key={index} style={{ '--depth': index - 4 }}>
+              {index === 0 || index === 8 ? '$' : null}
+            </span>
+          ))}
+        </span>
+      </div>
+    ),
   },
 ]
 
@@ -87,14 +170,14 @@ export default function AnimationIndex() {
         </a>
       </header>
       <nav className={styles.gallery} aria-label="Interactive animations">
-        {gallery.map(({ slug, name, shape }, index) => (
+        {gallery.map(({ slug, name, shape }) => (
           <a href={'/' + slug} className={styles.demo} data-shape={shape} key={slug}>
             <div className={styles.preview}>
               <Image
                 src={`/previews/${slug}.jpg`}
                 width={shape === 'wide' ? 1280 : 720}
                 height={450}
-                priority={index < 3}
+                priority={shape === 'phone'}
                 alt=""
                 unoptimized
               />
@@ -116,23 +199,14 @@ export default function AnimationIndex() {
       <section className={styles.practice}>
         <h2>Exercises</h2>
         <nav aria-label="Animation exercises">
-          {exercises.map(({ href, name, icon }) => (
+          {exercises.map(({ href, name, preview }) => (
             <Link key={href} href={href}>
-              <svg
-                aria-hidden="true"
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                {icon}
-              </svg>
-              {name}
-              <Arrow />
+              <div className={styles.preview} aria-hidden="true">
+                {preview}
+              </div>
+              <span className={styles.label}>
+                {name} <Arrow />
+              </span>
             </Link>
           ))}
         </nav>

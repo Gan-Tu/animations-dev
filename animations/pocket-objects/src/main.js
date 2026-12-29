@@ -1,18 +1,18 @@
 import './main.css';
 import { demos } from '../catalog.mjs';
+import { setupPicker } from './picker.js';
 import './tea.css';
 import './pills.css';
 import './claw.css';
 import './camera.css';
 const get = (id) => document.getElementById(id);
-const picker = get('picker');
+const picker = setupPicker(demos, (index) => navigate(index, false));
 const field = get('field');
-demos.forEach(({ name, tab, field: id }, i) => {
+demos.forEach(({ name, tab, field: id }) => {
   const button = document.createElement('button');
   button.textContent = tab;
   button.setAttribute('aria-label', name);
   get('switcher').append(button);
-  picker.add(new Option(name, String(i)));
   if (!id) return;
   const section = field.content.firstElementChild.cloneNode(true);
   section.setAttribute('aria-label', name);
@@ -21,7 +21,6 @@ demos.forEach(({ name, tab, field: id }, i) => {
   host.setAttribute('aria-label', 'Take control of ' + name);
   field.before(section);
 });
-picker.onchange = () => navigate(Number(picker.value), false);
 const devices = [...document.querySelectorAll('.device')];
 const tabs = [...get('switcher').children];
 const play = get('play'),
@@ -82,7 +81,7 @@ function layout() {
   const demo = demos[selected];
   const isField = !!demo.field;
   single = !paired || narrow || isField;
-  picker.value = String(selected);
+  picker.value = demo.slug;
   document.querySelector('.compact-nav span').textContent = demo.name;
   get('mode').hidden = narrow || isField;
   get('mode').textContent = single ? 'Show pair' : 'Single view';

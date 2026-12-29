@@ -11,8 +11,10 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@fontsource-variable/instrument-sans": "6.0.0",
     "@fontsource-variable/inter": "6.0.1",
     "@fontsource/lobster": "^6.0.1",
+    "@lobehub/icons-static-svg": "1.107.0",
     "next": "15.5.29",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

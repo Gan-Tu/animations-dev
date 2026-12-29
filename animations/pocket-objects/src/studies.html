@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Motion studies · Animations</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='rotate(-9 20 20)'%3E%3Cpath d='M18 -4h4v15h-4z' fill='%23973619'/%3E%3Crect x='9' y='6' width='22' height='31' rx='4' fill='%23e1734a'/%3E%3Crect x='16' y='9' width='8' height='2' rx='1' fill='white'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <style>/* css */</style>
+  </head>
+  <body>
+    <main id="stage" aria-label="Interactive motion studies" aria-describedby="how">
+      <canvas id="background" aria-hidden="true"></canvas>
+      <header id="topbar">
+        <a href="/" class="home"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></svg>Gallery</a>
+        <div id="switcher" role="group" aria-label="Choose an effect"></div>
+        <label class="compact"><span></span>
+          <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+          <select id="picker" aria-label="Choose an animation"></select>
+        </label>
+        <button id="clean" type="button" aria-label="Full view, hide controls" title="Hide controls (H)">
+          <svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3" /><path d="M6 15.75h3m3 0h6" /></svg>
+          <span>Full view</span>
+        </button>
+      </header>
+      <div id="scenes"></div>
+      <div id="wire" aria-hidden="true"></div>
+      <p class="sr-only" id="how">
+        Move over the passes or use the arrow keys to select one. Press Enter or click to bring it
+        forward, then drag to spin. Escape returns to the row. Space pauses motion. R replays the scene.
+        Keys 1–7 change effects. A plays the sequence. H hides controls.
+      </p>
+      <span class="sr-only" id="status" aria-live="polite"></span>
+      <div class="caption">
+        <div id="number" aria-hidden="true"></div>
+        <div id="word" aria-hidden="true"></div>
+      </div>
+      <div id="transport" role="group" aria-label="Animation controls">
+        <button id="back" type="button" title="All passes (Esc)" aria-label="All passes" hidden>
+          <svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
+        </button>
+        <button
+          id="sequence"
+          type="button"
+          aria-label="Play all effects"
+          title="Play all effects (A)"
+          aria-pressed="false"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M3 5h13M3 11h8m-8 6h5" />
+            <path fill="currentColor" d="M14 10l7 4.5-7 4.5z" /></svg
+          ><span>Play all</span>
+        </button>
+        <button id="replay" type="button" title="Replay (R)" aria-label="Replay">
+          <svg viewBox="0 0 24 24"><path d="M3.8 10a8.4 8.4 0 1 1 .8 6.1M3.8 4.5V10h5.5" /></svg>
+        </button>
+        <button id="hold" type="button" title="Pause demo (Space)" aria-label="Pause demo">
+          <svg class="pause" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <rect x="5.5" y="4.5" width="4.5" height="15" rx="1.3" />
+            <rect x="14" y="4.5" width="4.5" height="15" rx="1.3" />
+          </svg>
+          <svg class="play" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor">
+            <path d="m6.5 4.5 13 7.5-13 7.5Z" />
+          </svg>
+        </button>
+        <button id="expand" type="button" title="Full screen (F)" aria-label="Full screen">
+          <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" /></svg>
+        </button>
+      </div>
+      <p id="problem" role="alert" hidden>
+        WebGL 2 is unavailable. Enable graphics acceleration in your browser to view the 3D effect.
+      </p>
+      <noscript>Enable JavaScript to run the animation.</noscript>
+      <button id="restore" type="button" title="Show controls (H)" aria-label="Show controls">Show controls</button>
+    </main>
+    <script>/* app */</script>
+  </body>
+</html>

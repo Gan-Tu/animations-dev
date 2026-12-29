@@ -2,7 +2,7 @@
 
 [Live gallery](https://animations-dev-seven.vercel.app/) · [Demo links and controls](../README.md)
 
-The Next.js App Router serves the gallery and the original exercises. The nine interactive scenes share a standalone web player built with esbuild. Next.js rewrites each scene URL to that player, keeping its full-screen styles separate from the rest of the site. The homepage uses stills from the scenes. A scene’s JavaScript and artwork load when the scene opens.
+The Next.js App Router serves the gallery and the original exercises. The gallery shows still previews of 16 animations. Next.js rewrites each scene URL to one of two standalone players built with esbuild. The seven motion studies share a player with a **Play all** sequence. The nine original demos use a player with a seekable timeline. Each player loads in its own document when a visitor opens a scene.
 
 ## Commands
 
@@ -11,18 +11,48 @@ Run these commands inside `animations/` with Node.js 22 or 24 and npm.
 | Command | Purpose |
 | --- | --- |
 | `npm ci` | Install the versions recorded in the lockfile. |
-| `npm run dev` | Build the player and start Next.js at [localhost:3000](http://localhost:3000). |
-| `npm run build:objects` | Rebuild the player after editing its source. Reload the open page to see the change. |
-| `npm test` | Test the player timelines, animation loops, interactions and reduced-motion behavior. |
-| `npm run build` | Bundle the player and create the production Next.js build. |
+| `npm run dev` | Build both players and start Next.js at [localhost:3000](http://localhost:3000). |
+| `npm run build:objects` | Rebuild the players after editing their source. Reload the open page to see the change. |
+| `npm test` | Test timelines, animation loops, interactions and reduced-motion behavior. |
+| `npm run build` | Bundle the players and create the production Next.js build. |
 | `npm start` | Serve that production build locally. |
 
 ## Source map
 
 - [Homepage](src/app/page.js) and [gallery styles](src/app/page.module.css) control the previews and exercise links.
-- [Catalog](pocket-objects/catalog.mjs) supplies the scene names and slugs to the homepage, [route configuration](next.config.mjs) and [player](pocket-objects/src/main.js). The first two entries and the next two entries form the desktop pairs.
-- [Player templates and scenes](pocket-objects/src/) hold the editable HTML, styles, JavaScript, shaders and artwork. The player advances a seekable 12-second clock. Manual mode gives each scene its own state.
-- [Bundler](pocket-objects/build.mjs) writes the player, the standalone sheep loader, content-hashed assets and dependency licenses to `public/pocket-objects/`. Git ignores these generated files. The gallery thumbnails in [public/previews](public/previews/) are checked in.
+- [Catalog](pocket-objects/catalog.mjs) supplies the names and slugs for the homepage, [route configuration](next.config.mjs) and players. The `studies` order sets the number keys. The first four entries in `demos` form two desktop pairs. The homepage arranges previews independently of these controls.
+- [Bundler](pocket-objects/build.mjs) writes both players, the standalone sheep loader, content-hashed assets and dependency licenses to `public/pocket-objects/`. Git ignores these generated files. The gallery thumbnails in [public/previews](public/previews/) are checked in as `<slug>.jpg`.
+
+## Illustrated objects
+
+The [original player](pocket-objects/src/main.js) advances a seekable 12-second clock. Manual mode gives each scene its own state. The [source directory](pocket-objects/src/) holds the editable HTML, styles, JavaScript, shaders and artwork. The four illustrated objects and the five animated loaders share this player.
+
+| Scene | Implementation |
+| --- | --- |
+| [Tea Timer](pocket-objects/src/tea.js) | A [GLSL water shader](pocket-objects/src/water.glsl) traces swirling currents backward through time. Three.js renders the sachet, lemon and milk jug. |
+| [Pill Organizer](pocket-objects/src/pills.js) | CSS rotates the hinged lids. A fixed-step simulation moves capsules and tablets beneath them. |
+| [Instant Camera](pocket-objects/src/camera.js) | A canvas freezes the illustrated view at exposure time. The paper feeds out, develops, turns over and exports a bordered PNG. |
+| [Lucky Claw](pocket-objects/src/claw.js) | Canvas draws the cabinet and mechanical claw. Joystick position determines which toy is captured. |
+
+## Motion studies
+
+[Player entry](pocket-objects/src/studies.js) · [HTML template](pocket-objects/src/studies.html) · [Scene modules](pocket-objects/src/studies/)
+
+The seven silent studies take inspiration from [@N01ennn’s 0toAI video](https://x.com/N01ennn/status/2137739225508221076). **Play all** runs the sequence in keyboard order. Each study has a direct route and a **Gallery** link.
+
+| Key | Route | Implementation |
+| --- | --- | --- |
+| 1 | `/swinging-passes` | A [spring simulation](pocket-objects/src/studies/motion.mjs) drives the hanging badges and book covers. This study requires WebGL 2. |
+| 2 | `/isometric-path` | Selecting a platform sends a wave through the [isometric scene](pocket-objects/src/studies/assembly.js). |
+| 3 | `/bookshelf` | Each [book](pocket-objects/src/studies/shelf.js) pivots around its spine as it leaves the shelf. |
+| 4 | `/floating-cards` | The [print deck](pocket-objects/src/studies/float.js) responds to pointer movement and swipes. |
+| 5 | `/unboxing` | The [cartons](pocket-objects/src/studies/boxes.js) have hinged lids, side flaps and paper inserts. |
+| 6 | `/assembly` | The [connected modules](pocket-objects/src/studies/assembly.js) share drawing routines with Isometric Path. |
+| 7 | `/network` | The [network](pocket-objects/src/studies/network.js) supports dragging nodes, panning and pinch zoom. |
+
+For a quick check, open [Bookshelf without controls](http://localhost:3000/bookshelf?full) and press **H** to restore the controls. Use **1–7** to switch studies, **←** or **→** to select and **Enter** to interact. **R** restarts the current study, **Space** toggles playback and **A** starts or stops the sequence.
+
+## Animated loaders
 
 | Scene | Implementation |
 | --- | --- |
@@ -31,14 +61,18 @@ Run these commands inside `animations/` with Node.js 22 or 24 and npm.
 | [Spin Cycle](pocket-objects/src/laundry.js) | A [Three.js washer](pocket-objects/src/laundry-art.js) with a rotating drum and hinged glass door launches a sock. Drag the drum to wind the cycle forward. |
 | [Good Boy](pocket-objects/src/good-boy.js) | An [articulated retriever](pocket-objects/src/retriever.js) carries a branch through a wooden arch. The [choreography](pocket-objects/src/dog-motion.js) controls the impacts, head tilt, camera and stick clearance. |
 | [Counting Sheep](pocket-objects/src/sheep.js) | Three.js models with articulated limbs, wool strands, a grass bed, a moving orthographic camera and instanced tufts. [Flock choreography](pocket-objects/src/flock.js) controls the jump timing and counter. |
-| [Tea Timer](pocket-objects/src/tea.js) | A [GLSL water shader](pocket-objects/src/water.glsl) traces swirling currents backward through time. Three.js renders the sachet, lemon and milk jug. |
-| [Instant Camera](pocket-objects/src/camera.js) | A canvas freezes the illustrated view at exposure time. The paper feeds out, develops, turns over and exports a bordered PNG. |
-| [Lucky Claw](pocket-objects/src/claw.js) | Canvas draws the cabinet and mechanical claw. Joystick position determines which toy is captured. |
-| [Pill Organizer](pocket-objects/src/pills.js) | CSS rotates the hinged lids. A fixed-step simulation moves capsules and tablets beneath them. |
 
-## Player controls
+### Loader controls
 
-The four newer loaders accept `?full` on their regular routes to hide the player. Counting Sheep also has its original standalone page at `/pocket-objects/sheep.html`. Tab to the scene and press Enter to interact. The left and right arrows aim the sushi chopsticks and saucer. For Good Boy, press an arrow repeatedly to turn the stick or press Enter to offer a treat. For Spin Cycle, repeated taps or Enter work in place of circular drags.
+The loaders accept `?full` on their regular routes to hide the player. Counting Sheep also has its original standalone page at `/pocket-objects/sheep.html`. Tab to the scene and press Enter to interact. The left and right arrows aim the sushi chopsticks and saucer. For Good Boy, press an arrow repeatedly to turn the stick or press Enter to offer a treat. For Spin Cycle, repeated taps or Enter work in place of circular drags.
+
+## Exercise previews
+
+The homepage links directly to eight exercises. Each preview uses CSS and inline SVG, responds to hover and keyboard focus, and disables transitions when reduced motion is enabled.
+
+- [Stacked Cards](src/app/stacked-cards/)
+- CSS transitions include [Simple Transform](src/app/css-transitions/simple-transform/), [Card Hover](src/app/css-transitions/card-hover/), [Download Arrow](src/app/css-transitions/download-arrow/) and [Toast](src/app/css-transitions/toast/).
+- Keyframes include [Text Reveal](src/app/keyframe-animations/text-reveal/), [Orbit Animation](src/app/keyframe-animations/orbit-animation/) and [Rotating Coin](src/app/keyframe-animations/rotating-coin/).
 
 ## Deployment
 

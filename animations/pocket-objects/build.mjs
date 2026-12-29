@@ -8,6 +8,7 @@ const publicPath = '/pocket-objects';
 const outdir = 'public' + publicPath;
 const pages = {
   index: 'pocket-objects/src/main.js',
+  studies: 'pocket-objects/src/studies.js',
   sheep: 'pocket-objects/src/loader.js',
 };
 const { metafile } = await build({
@@ -22,32 +23,41 @@ const { metafile } = await build({
   metafile: true,
   legalComments: 'inline',
   target: ['safari16', 'chrome110', 'firefox115'],
-  loader: { '.webp': 'file', '.woff2': 'file', '.glsl': 'text' },
+  loader: { '.webp': 'file', '.woff2': 'file', '.glsl': 'text', '.svg': 'text' },
 });
 
-const packages = ['three', '@fontsource-variable/inter', '@fontsource/lobster'];
+const packages = [
+  'three',
+  '@fontsource-variable/inter',
+  '@fontsource/lobster',
+  '@fontsource-variable/instrument-sans',
+];
 const licenses = await Promise.all(
   packages.map(async (name) => {
     const text = await readFile(`node_modules/${name}/LICENSE`, 'utf8');
     return `${name}\n\n${text}`;
-  })
+  }),
+);
+// The SVG package declares MIT but omits the license file from the npm tarball.
+licenses.push(
+  '@lobehub/icons-static-svg\n\n' + (await readFile('pocket-objects/lobe-icons.LICENSE', 'utf8')),
 );
 await writeFile(`${outdir}/licenses.txt`, licenses.join('\n\n'));
 
 for (const [page, entry] of Object.entries(pages)) {
   const [js, { cssBundle }] = Object.entries(metafile.outputs).find(
-    ([, file]) => file.entryPoint === entry
+    ([, file]) => file.entryPoint === entry,
   );
   const template = await readFile(`pocket-objects/src/${page}.html`, 'utf8');
   const html = template
     .replace(
       '<style>/* css */</style>',
       `<link rel="stylesheet" href="${publicPath}/${basename(cssBundle)}">
-<link rel="license" href="${publicPath}/licenses.txt">`
+<link rel="license" href="${publicPath}/licenses.txt">`,
     )
     .replace(
       '<script>/* app */</script>',
-      `<script type="module" src="${publicPath}/${basename(js)}"></script>`
+      `<script type="module" src="${publicPath}/${basename(js)}"></script>`,
     );
   await writeFile(`${outdir}/${page}.html`, html);
 }

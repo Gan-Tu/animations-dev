@@ -1,13 +1,15 @@
-import { demos } from './pocket-objects/catalog.mjs'
+import { demos, studies } from './pocket-objects/catalog.mjs'
+
+const routes = (scenes, player) => scenes.map(({ slug }) => ({
+  source: '/' + slug,
+  destination: '/pocket-objects/' + player + '.html',
+}))
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async rewrites() {
-    // Each URL opens the same player in its own document, isolated from Tailwind.
-    return demos.map(({ slug }) => ({
-      source: '/' + slug,
-      destination: '/pocket-objects/index.html',
-    }))
+    // Full-screen players live in their own documents, isolated from Tailwind.
+    return [...routes(demos, 'index'), ...routes(studies, 'studies')]
   },
 }
 
