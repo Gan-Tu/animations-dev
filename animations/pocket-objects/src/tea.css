@@ -1,0 +1,207 @@
+#tea {
+  isolation: isolate;
+  background: #f6f7f9;
+  overflow: hidden;
+  color: #101114;
+  --cx: 200px;
+  --cy: 444px;
+}
+#tea canvas,
+#tea .counter,
+#tea .saying,
+#tea .saucer,
+#tea .handle,
+#tea .rim,
+#tea .spout,
+#tea .gesture {
+  position: absolute;
+  pointer-events: none;
+}
+#tea .counter,
+#tea .saying {
+  text-align: center;
+  width: 100%;
+  margin: 0;
+}
+#tea .counter {
+  top: 61px;
+  font:
+    290 122px/1.12 'Inter',
+    -apple-system,
+    sans-serif;
+  letter-spacing: -3.8px;
+  padding-right: 4px;
+  font-variation-settings: 'opsz' 26;
+  font-variant-numeric: tabular-nums;
+  font-kerning: normal;
+}
+#tea .counter i {
+  display: inline-block;
+  font-style: normal;
+  transform: translateY(-10px) scale(0.88);
+}
+#tea .saying {
+  top: 193px;
+  font-size: 19px;
+  line-height: 26px;
+  letter-spacing: -0.45px;
+  font-weight: 400;
+}
+#tea .saucer,
+#tea .rim {
+  left: var(--cx);
+  top: var(--cy);
+  transform: translate(-50%, -50%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+#tea .saucer {
+  width: 359px;
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      #d8d8d8 40%,
+      #e9e9e9 65%,
+      #ffffff42 68%,
+      #ffffff5e 69%,
+      #ffffffad 70%,
+      transparent 71%
+    ),
+    linear-gradient(135deg, #d6d6d6 4%, #e4e4e4 34%, #fafafa 83%, #f1f1f1);
+  box-shadow:
+    inset 3px 4px 6px #fff,
+    inset -1px -2.2px 5px #b1b2b269,
+    1px 1.5px 3px #1012140e,
+    8px 13px 19px -9px #25242645,
+    17px 21px 31px -14px #2020204f;
+}
+#tea .handle {
+  left: 327px;
+  top: 431px;
+  width: 63px;
+  height: 25px;
+  border-radius: 8px 10px 10px 8px;
+  background:
+    linear-gradient(90deg, #dededfd4, #fff0 60%, #ffffff1c 92%, #a2a1a260),
+    linear-gradient(180deg, #f8f8f8, #fff 18%, #f5f5f5 41%, #dbdbdb 78%, #b4b4b4 98%);
+  box-shadow:
+    1px 3px 3px #2222,
+    4px 7px 9px #1112,
+    8px 17px 18px -7px #0004,
+    inset 0 1px 2px #fff;
+}
+#tea .rim {
+  width: 298px;
+  background:
+    radial-gradient(circle, #eee 63%, #f9f9fa 65%, #fff 68%, #ffffff30 70%, transparent 71%),
+    linear-gradient(140deg, #fff 16%, #fbfbfb 52%, #c4c4c4);
+  box-shadow:
+    1px 3px 3px -1px #0001,
+    6px 10px 16px -8px #10111840,
+    10px 19px 28px -7px #15161936,
+    inset 1px 1px 2px #fff;
+}
+#tea .world {
+  left: 0;
+  top: 200px;
+  width: 400px;
+  height: 680px;
+}
+#tea .drink {
+  position: absolute;
+  top: 297px;
+  left: 53px;
+  width: 294px;
+  height: 294px;
+  border-radius: 50%;
+  touch-action: none;
+  cursor: grab;
+}
+#tea .drink:active,
+#tea .add-in:active {
+  cursor: grabbing;
+}
+#tea .leaves {
+  position: absolute;
+  top: 710px;
+  left: 32px;
+  display: flex;
+  gap: 24px;
+  width: 336px;
+}
+#tea .leaf {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+}
+#tea .leaf::after {
+  content: '';
+  display: block;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background-image: url('./leaves.webp');
+  background-size: 308% auto;
+  background-position: 1.1% 48%;
+  background-repeat: no-repeat;
+  box-shadow:
+    inset 0 0 0 1.5px #1e16112e,
+    inset 1px 2px 7px #19121a62,
+    0 0 0 2px #edece9,
+    0 0 0 2.5px #b6b5b2,
+    0 3px 5px #2612002c,
+    4px 10px 16px -5px #1d160d59;
+  transition: transform 0.22s var(--ease);
+}
+#tea .leaf:nth-child(2)::after {
+  background-position: 50% 45%;
+}
+#tea .leaf:nth-child(3)::after {
+  background-position: 99% 46%;
+}
+#tea .add-in {
+  position: absolute;
+  display: block;
+  top: 0;
+  left: 0;
+  width: 118px;
+  height: 118px;
+  touch-action: none;
+  cursor: grab;
+  border-radius: 50%;
+}
+#tea .add-in canvas {
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  filter: drop-shadow(2px 3px 3px #13121222) drop-shadow(6px 10px 8px #15110d31);
+}
+#tea .spout {
+  left: 0;
+  top: 200px;
+  width: 400px;
+  height: 680px;
+}
+#tea .gesture {
+  top: 0;
+  left: 0;
+  border: 1.5px solid #fff;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  box-shadow: 0 0 1.2px #2224;
+  background: #10102422;
+}
+#tea button:disabled {
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  #tea .leaf:hover::after {
+    transform: scale(1.065);
+  }
+  #tea .leaf:active::after {
+    transform: scale(0.96);
+  }
+}

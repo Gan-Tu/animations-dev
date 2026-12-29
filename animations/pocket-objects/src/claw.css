@@ -1,0 +1,73 @@
+@font-face {
+  font-family: 'Lucky Script';
+  src: url('@fontsource/lobster/files/lobster-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+.lucky-case {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: #788fa2;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.lucky-case canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.lucky-case button {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: transparent;
+  touch-action: none;
+}
+.lucky-case button:focus-visible {
+  outline: 3px solid #fff;
+  box-shadow: 0 0 0 6px #1445ac;
+}
+.lucky-case .lc-glass {
+  left: 17px;
+  top: 207px;
+  width: 366px;
+  height: 324px;
+  border-radius: 12px;
+  cursor: crosshair;
+}
+.lucky-case .lc-stick {
+  left: 34px;
+  top: 533px;
+  width: 124px;
+  height: 124px;
+  cursor: grab;
+  border-radius: 48%;
+}
+.lucky-case .lc-stick:active {
+  cursor: grabbing;
+}
+.lucky-case .lc-drop {
+  left: 252px;
+  top: 546px;
+  width: 114px;
+  height: 106px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.lucky-case [aria-disabled='true'] {
+  cursor: default;
+}
+.lucky-case .lc-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

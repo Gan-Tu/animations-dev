@@ -1,0 +1,158 @@
+@font-face {
+  font-family: Pasture;
+  src: url('@fontsource-variable/inter/files/inter-latin-standard-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+body.farm {
+  --ink: #2c211b;
+  --bg: #f1e9d7;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 47% 43%, #f3ebd9 0%, #f1e9d7 56%, #eae2d0 100%);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+}
+.farm main {
+  position: relative;
+  justify-content: space-between;
+}
+.farm .stage {
+  width: 100%;
+  align-items: center;
+  flex: 1;
+}
+.farm .toolbar {
+  margin-top: clamp(41px, 5vh, 50px);
+  color: var(--ink);
+}
+.farm :is(#switcher, #pairs) button {
+  color: #786f61;
+}
+.farm :is(#switcher, #pairs) button[aria-pressed='true'] {
+  color: var(--ink);
+}
+.farm .divider {
+  background: #c4bba9;
+}
+.farm #progress::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, #4b4339 var(--fill), #cfc5b4 var(--fill));
+}
+.farm #progress::-webkit-slider-thumb {
+  background: #4b4339;
+}
+.stage .device.pasture {
+  width: min(100vw, max(520px, calc((100dvh - 165px) * 1.333)), 1300px);
+  height: auto;
+  aspect-ratio: 564/424;
+  position: static;
+}
+#flock {
+  cursor: pointer;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 564/424;
+  touch-action: manipulation;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  overflow: visible;
+  isolation: isolate;
+  outline-offset: -3px;
+}
+#flock > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#flock .lettering {
+  fill: #2d221b;
+  font-family: Pasture, system-ui, sans-serif;
+  font-size: 22.3px;
+  font-weight: 610;
+  letter-spacing: -0.5px;
+}
+#flock .compatibility {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 5%;
+  font-size: 16px;
+  text-align: center;
+}
+.farm .pasture .hint {
+  left: 0;
+  transform: none;
+  max-width: none;
+  width: 100%;
+  top: auto;
+  bottom: calc(57px + max(10px, env(safe-area-inset-bottom)));
+  height: 25px;
+  color: #685949;
+  font-family: Pasture, system-ui, sans-serif;
+  letter-spacing: -0.28px;
+}
+@media (max-width: 540px) {
+  .stage .device.pasture {
+    width: 100vw;
+  }
+  .farm #flock .lettering {
+    font-size: 23.75px;
+  }
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  .stage .device.pasture {
+    width: min(97vw, calc((100dvh - 105px) * 2));
+    aspect-ratio: 564/250;
+    overflow: visible;
+    display: flex;
+    align-items: center;
+  }
+  .farm .toolbar {
+    margin-top: 4px;
+  }
+  .farm.manual .toolbar {
+    margin-top: 22px;
+  }
+  .farm .pasture .hint {
+    height: auto;
+    bottom: 50px;
+  }
+}
+.only-sheep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.only-sheep #flock {
+  width: min(100vw, max(800px, 133.333dvh), 1590px);
+  flex-shrink: 0;
+  max-width: 100vw;
+  background: transparent;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  outline: none;
+}
+.only-sheep #flock:focus-visible {
+  outline: 2px solid #855d38;
+  outline-offset: -6px;
+}
+#flock svg {
+  overflow: visible;
+}
+#flock canvas {
+  --sides: linear-gradient(black, black);
+  -webkit-mask-image: var(--sides), linear-gradient(transparent, #000 6%, #000 93%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--sides), linear-gradient(transparent, #000 6%, #000 93%, transparent);
+  mask-composite: intersect;
+}
+.farm main {
+  overflow: hidden;
+}

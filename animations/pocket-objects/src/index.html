@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23d8daeb'/%3E%3Ccircle cx='16' cy='16' r='13' fill='white'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23405bd8'/%3E%3C/svg%3E">
+<title>Pocket Objects</title>
+<style>/* css */</style>
+</head>
+<body>
+<main aria-label="Pocket Objects">
+  <header class="player-nav">
+  <a class="back" href="/" aria-label="All animations" title="All animations">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg>
+    <span>All animations</span>
+  </a>
+  <nav id="pairs" aria-label="Choose animations">
+    <button aria-controls="tea organizer">Tea &amp; Pills</button>
+    <button aria-controls="camera claw">Camera &amp; Claw</button>
+    <button aria-controls="flock">Counting Sheep</button>
+  </nav>
+  <nav id="switcher" aria-label="Choose animation">
+    <button aria-controls="tea" aria-pressed="true">Tea</button>
+    <button aria-controls="organizer" aria-pressed="false">Pills</button>
+    <button aria-controls="camera" aria-pressed="false">Camera</button>
+    <button aria-controls="claw" aria-pressed="false">Claw</button>
+    <button aria-controls="flock" aria-pressed="false">Sheep</button>
+  </nav>
+  <button id="mode" type="button">Show pair</button>
+  <a class="plain" href="/pocket-objects/sheep.html">Full view</a>
+  </header>
+  <div class="stage">
+    <section hidden class="device" aria-label="Tea timer">
+      <div class="shell">
+        <div class="screen"><div id="tea" class="scene"></div></div>
+      </div>
+      <p class="hint" aria-live="polite"></p>
+    </section>
+    <section hidden class="device" aria-label="Weekly pill organizer">
+      <div class="shell">
+        <div class="screen"><div id="organizer" class="scene"></div></div>
+      </div>
+      <p class="hint" aria-live="polite"></p>
+    </section>
+    <section hidden class="device playground" aria-label="Instant camera">
+      <div class="shell">
+        <div class="screen"><div id="camera" class="scene"></div></div>
+      </div>
+      <p class="hint" aria-live="polite"></p>
+    </section>
+    <section hidden class="device playground" aria-label="Lucky Claw">
+      <div class="shell">
+        <div class="screen"><div id="claw" class="scene"></div></div>
+      </div>
+      <p class="hint" aria-live="polite"></p>
+    </section>
+    <section class="device pasture" aria-label="Counting Sheep" hidden>
+      <button id="flock" aria-label="Take control of the flock"></button>
+      <p class="hint" aria-live="polite"></p>
+    </section>
+  </div>
+  <div class="toolbar" role="group" aria-label="Animation controls">
+    <button id="play" aria-label="Pause" title="Pause (Space)">
+      <svg class="pause-icon" viewBox="0 0 24 24"><rect x="5.5" y="3.5" width="4.3" height="17" rx="1.3"/><rect x="14.2" y="3.5" width="4.3" height="17" rx="1.3"/></svg>
+      <svg class="play-icon" viewBox="0 0 24 24"><path d="M5.7 4.15C5.7 2.89 7.06 2.2 8.11 2.84L20.3 10.6c1.03.64 1.03 2.16 0 2.8L8.1 21.16c-1.05.65-2.4-.05-2.4-1.31z"/></svg>
+      <span class="manual-only">Play demo</span>
+    </button>
+    <input id="progress" type="range" aria-label="Animation position" min="0" max="12" step="0.01" value="0">
+    <button id="restart" aria-label="Replay" title="Replay (R)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><path d="M20.5 12.7a8.5 8.5 0 1 1-8.5-9h1.8"/><path d="m10.8.9 3.3 2.9-3.3 3.3"/></svg>
+      <span class="manual-only">Reset</span>
+    </button>
+    <span class="divider"></span>
+    <button id="try" title="Control the animation directly">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="M7.7 14.3V4a1.84 1.84 0 0 1 3.68 0v7.2-3a1.74 1.74 0 0 1 3.48.05v3.41-1.58a1.7 1.7 0 1 1 3.4 0v2.61-1.11a1.65 1.65 0 0 1 3.3 0v3.12c0 4.7-2.65 7.18-7.3 7.18h-1.04c-3.54 0-5.24-1.4-7.03-3.68l-3.27-4.34c-1.55-2.1.91-4.09 2.6-2.37z"/></svg>Try it
+    </button>
+  </div>
+</main>
+<template id="chrome">
+  <div aria-hidden="true" class="status">
+    <span>9:41</span><i></i>
+    <svg viewBox="0 0 80 20" fill="currentColor">
+      <rect x="0" y="11" width="3.6" height="5" rx="1"/><rect x="5.1" y="8.5" width="3.6" height="7.5" rx="1"/><rect x="10.2" y="6" width="3.6" height="10" rx="1"/><rect x="15.3" y="3.3" width="3.6" height="12.7" rx="1"/>
+      <path d="M25 6.7a13.25 13.25 0 0 1 18.8 0l-2 2.12a10.5 10.5 0 0 0-14.8 0zM28.3 10.1a8.7 8.7 0 0 1 12.2 0l-2 2.07a5.78 5.78 0 0 0-8.2 0zM31.7 13.5a3.84 3.84 0 0 1 5.4 0l-2.7 2.9z"/>
+      <rect x="51.5" y="3.6" width="25.1" height="12.6" rx="3.4" fill="none" stroke="currentColor" stroke-opacity=".5"/><path d="M78.2 7.6a2.55 2.55 0 0 1 0 4.65Z" opacity=".62"/><rect x="53" y="5.1" width="22.1" height="9.6" rx="2"/>
+    </svg>
+  </div>
+  <div aria-hidden="true" class="homebar"></div>
+</template>
+<script>/* app */</script>
+</body>
+</html>

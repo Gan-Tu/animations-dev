@@ -1,0 +1,429 @@
+#camera {
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 32% 24%, #adc0cd 0, #8ca6b7 37%, #748fa2 85%, #6a8294);
+  -webkit-tap-highlight-color: transparent;
+}
+#camera button {
+  touch-action: none;
+}
+#camera button:focus-visible {
+  outline: 4px solid #ffe085;
+  outline-offset: 3px;
+}
+.cam-housing,
+.cam-printer,
+.cam-stock,
+.cam-paper,
+.cam-front,
+.cam-back,
+.cam-base,
+.cam-button,
+.cam-plate,
+.cam-glass,
+.cam-view,
+.cam-iris,
+.cam-focus,
+.cam-white,
+.cam-window,
+.cam-touch {
+  position: absolute;
+}
+.cam-housing {
+  inset: 0;
+  pointer-events: none;
+}
+.cam-base {
+  top: 354px;
+  left: -52px;
+  width: 504px;
+  height: 496px;
+  pointer-events: none;
+  filter: drop-shadow(2px 6px 3px #0a161c25) drop-shadow(5px 18px 16px #14222e61)
+    drop-shadow(15px 24px 28px #132d3e7d);
+}
+.cam-view {
+  top: 466px;
+  left: 79px;
+  border-radius: 22px;
+  overflow: hidden;
+  width: 241px;
+  height: 183px;
+  isolation: isolate;
+  pointer-events: auto;
+  cursor: move;
+  touch-action: none;
+  background: #0e1219;
+}
+.cam-window {
+  display: block;
+  inset: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+.cam-glass {
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 5px 12px #0008,
+    inset 0 0 4px 2px #0007,
+    inset 0 -1px 2px #b7c8fb3a;
+  border-radius: inherit;
+  background: linear-gradient(120deg, #fff2 0%, #fff0 33%, transparent 59%, #dae3ff0a 60%, transparent);
+  border: 1px solid #14171a99;
+}
+.cam-iris,
+.cam-focus {
+  inset: 0;
+  color: #fff;
+  filter: drop-shadow(0 1px 1.3px #17202180);
+  pointer-events: none;
+}
+.cam-iris {
+  left: 13px;
+  top: 13px;
+  right: 13px;
+  bottom: 13px;
+}
+.cam-iris svg,
+.cam-focus svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cam-focus {
+  width: 42px;
+  height: 42px;
+  transform-origin: center;
+}
+.cam-white {
+  inset: 0;
+  background: #fffdfa;
+  pointer-events: none;
+  opacity: 0;
+}
+.cam-button {
+  width: 82px;
+  height: 82px;
+  top: 709px;
+  border-radius: 50%;
+  --down: 0;
+  pointer-events: auto;
+}
+.cam-button::before,
+.cam-button::after,
+.cam-cap,
+.cam-cap::before,
+.cam-cap::after {
+  content: '';
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+}
+.cam-button::before {
+  width: 57px;
+  height: 57px;
+  background: linear-gradient(144deg, #5e4c3c 5%, #f2ece4 28%, #998873 38%, #fffcf5 80%, #7c6d59);
+  box-shadow:
+    0 1px 1px #fff9,
+    0 -1.2px 1px #5e493b39,
+    0 5px 7px #3723122e;
+}
+.cam-button::after {
+  width: 53px;
+  height: 53px;
+  background: #2c2420;
+  box-shadow: inset 0 2px 4px #0d0806;
+}
+.cam-prev {
+  left: 49px;
+}
+.cam-next {
+  right: 49px;
+}
+.cam-cap {
+  width: 49px;
+  height: 49px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  color: #24201e;
+  background: radial-gradient(closest-side at 50% 44%, #c2beb9 79%, #b5afa9 95%, #d6d3d0 100%);
+  box-shadow:
+    inset 0.5px 1.4px 1px 1px #fffefaeb,
+    inset 0 -3px 4px #40372c73,
+    0 2px 1px #645447,
+    0 4px 3px #17100a50,
+    1px 6px 8px #1c11073b;
+  transform: translateY(calc(-1.6px + var(--down) * 3px)) scale(calc(1 - var(--down) * 0.032));
+}
+.cam-cap svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 0 #fff9);
+}
+.cam-next .cam-cap svg {
+  transform: rotate(180deg);
+}
+.cam-fire {
+  left: 143px;
+  top: 695px;
+  width: 114px;
+  height: 114px;
+}
+.cam-fire::before {
+  width: 111px;
+  height: 111px;
+  background: conic-gradient(
+    from 125deg,
+    #ae9783,
+    #e1c9af 19%,
+    #726353 25%,
+    #fff7e6 35%,
+    #fff5e7 55%,
+    #af9280 68%,
+    #7e7167 74%,
+    #e3cbb5 89%,
+    #a2917e
+  );
+  box-shadow:
+    0 -1px 3px #5d412d7c,
+    0 1px 2px #fff9,
+    1px 9px 11px #33180844;
+}
+.cam-fire::after {
+  width: 103px;
+  height: 103px;
+  background: #443022;
+  box-shadow:
+    0 0 0 1px #fff1db95,
+    inset 1px 3px 3px #120c087a;
+}
+.cam-fire .cam-cap {
+  width: 96px;
+  height: 96px;
+  background: radial-gradient(
+    at 45% 45%,
+    #ef5e39 0%,
+    #f85e36 44%,
+    #ff7953 60%,
+    #d73d19 70%,
+    #851d0f 86%
+  );
+  box-shadow:
+    inset 0 2px 3px 1px #fff4ddbb,
+    inset 3px 6px 7px #ffb09477,
+    inset -2px -4px 4px #5415098a,
+    0 3px 0 #8b2e19,
+    0 5px 4px #361b10b5,
+    0 8px 8px #270d065e;
+  transform: translateY(calc(-3px + var(--down) * 5px)) scale(calc(1 - var(--down) * 0.048));
+}
+.cam-fire .cam-cap::before {
+  inset: 4px;
+  background: radial-gradient(
+    ellipse 36px 33px at 36% 42%,
+    transparent 83%,
+    #fff9 86%,
+    #fffdefeb 88%,
+    #ffefeab0 96%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(151deg, transparent 7%, #000 18%, transparent 31%);
+}
+.cam-fire .cam-cap::after {
+  inset: 5px;
+  box-shadow:
+    inset -1px -7px 2px -5px #ffc5a14a,
+    inset 2px 6px 1px -5px #fffee1aa;
+}
+.cam-button:active .cam-cap {
+  filter: brightness(0.93);
+  transform: translateY(1.5px) scale(0.946);
+}
+.cam-button:disabled {
+  cursor: default;
+}
+.cam-printer {
+  left: 0;
+  top: 0;
+  width: 400px;
+  height: 402px;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 1100px;
+  isolation: isolate;
+}
+.cam-paper,
+.cam-stock {
+  width: 256px;
+  height: 247px;
+  top: 154px;
+  left: 72px;
+  transform-origin: 50% 95%;
+  transform-style: preserve-3d;
+}
+.cam-stock {
+  pointer-events: none;
+}
+.cam-paper {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
+.cam-paper:active {
+  cursor: grabbing;
+}
+.cam-front,
+.cam-back,
+.cam-stock {
+  border-radius: 2.8px;
+  background: linear-gradient(154deg, #fffef9, #faf8f4 63%, #ebe8e3);
+  box-shadow:
+    inset 0 1.1px 1.2px #fff,
+    inset 0 -1px 1px #a5a29a7c,
+    0 1px 2px #25242430,
+    0 4px 8px #1f33433a,
+    10px 15px 25px #0c223242,
+    18px 16px 38px #1d364854;
+}
+.cam-front,
+.cam-back {
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+.cam-front::after,
+.cam-back::after,
+.cam-stock::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(127deg, #736c5b0b 0, transparent 1.2px, transparent 2.3px),
+    linear-gradient(110deg, #ffffff17, transparent 40%, #ffffff08);
+  box-shadow: inset 0 0 0 0.7px #8c868433;
+  border-radius: 3px;
+}
+.cam-front canvas,
+.cam-stock canvas {
+  position: absolute;
+  top: 15px;
+  left: 14px;
+  width: 228px;
+  height: 175px;
+  border-radius: 1px;
+}
+.cam-front,
+.cam-stock {
+  background: linear-gradient(146deg, #fffefa, #faf9f7 58%, #eae6e0);
+}
+.cam-hit {
+  position: absolute;
+  inset: 0;
+  cursor: inherit;
+}
+.cam-hit:focus-visible {
+  outline-offset: -4px !important;
+  outline-color: #2c5886 !important;
+}
+.cam-back {
+  transform: rotateY(180deg);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  color: #253344;
+}
+.cam-back .stamp {
+  height: 57px;
+  width: 64px;
+  object-fit: cover;
+  border: 3px solid #fff;
+  box-shadow:
+    0 0 0 1px #30374755,
+    0 2px 6px #1c273512;
+  transform: rotate(6deg);
+  margin-bottom: 10px;
+}
+.cam-back strong {
+  font-family: 'Lucky Script', Inter, sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+.cam-back span {
+  font-family: ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 10px;
+  margin-top: 7px;
+  color: #67717d;
+}
+.cam-back button {
+  display: flex;
+  align-items: center;
+  font:
+    600 15px Inter,
+    sans-serif;
+  background: #20262e;
+  color: white;
+  min-height: 45px;
+  padding: 0 22px;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-top: 24px;
+  box-shadow: 0 3px 6px #17213324;
+}
+.cam-back button:active {
+  transform: scale(0.96);
+}
+.cam-back svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.9;
+}
+.cam-printer::after {
+  content: '';
+  position: absolute;
+  left: 73px;
+  bottom: 0;
+  width: 254px;
+  height: 19px;
+  pointer-events: none;
+  background: linear-gradient(0deg, #170d0542, transparent);
+  opacity: var(--shade, 0);
+}
+.cam-touch {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid #fffd;
+  background: #14192524;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cam-button:not(:active):not(:disabled):hover .cam-cap {
+    filter: brightness(1.055);
+  }
+}
