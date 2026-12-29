@@ -165,7 +165,7 @@ export default function AnimationIndex() {
           </svg>
           Animations
         </h1>
-        <a href="https://github.com/Gan-Tu/animations-dev" className={styles.source}>
+        <a href="https://github.com/Gan-Tu/animation" className={styles.source}>
           GitHub <Arrow />
         </a>
       </header>
