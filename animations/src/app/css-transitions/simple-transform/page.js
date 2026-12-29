@@ -1,4 +1,11 @@
+import { shareMetadata } from '../../../../share.mjs'
 import './styles.css'
+
+export const metadata = shareMetadata(
+  '/css-transitions/simple-transform',
+  'Simple Transform',
+  'Hover over the yellow ball to lift it off the page.'
+)
 
 export default function SimpleTransformTransition() {
   return (

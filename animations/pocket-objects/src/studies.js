@@ -1,4 +1,5 @@
 import { studies } from '../catalog.mjs';
+import { updateHead } from '../metadata.mjs';
 import { setupPicker } from './picker.js';
 import { labs, palette } from './studies/art.js';
 import { createBackground } from './studies/background.js';
@@ -178,7 +179,7 @@ async function showScene(index, bookIndex, mode = 'push') {
   sceneIndex = index;
   const study = studies[index];
   if (mode !== 'history') setRoute(index, mode === 'replace');
-  document.title = study.name + ' · Animations';
+  updateHead(study);
   picker.value = study.slug;
   one('.compact span').textContent = study.name;
   stage.dataset.scene = index;

@@ -1,4 +1,11 @@
+import { shareMetadata } from '../../../../share.mjs'
 import "./styles.css";
+
+export const metadata = shareMetadata(
+  '/css-transitions/card-hover',
+  'Card Hover',
+  'Hover over the card to reveal the project details.'
+)
 
 export default function CardHover() {
   return (

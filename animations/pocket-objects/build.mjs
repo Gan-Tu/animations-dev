@@ -1,6 +1,8 @@
 import { build } from 'esbuild';
 import { readFile, writeFile } from 'node:fs/promises';
 import { basename } from 'node:path';
+import { demos, studies } from './catalog.mjs';
+import { renderHead } from './metadata.mjs';
 
 // Each demo keeps its own document and styles. The gallery and the bare loader
 // share the same Three.js chunk, and the artwork can be cached independently.
@@ -10,6 +12,16 @@ const pages = {
   index: 'pocket-objects/src/main.js',
   studies: 'pocket-objects/src/studies.js',
   sheep: 'pocket-objects/src/loader.js',
+};
+const variants = {
+  index: demos,
+  studies,
+  sheep: [],
+};
+const defaults = {
+  index: demos.find(({ slug }) => slug === 'instant-camera'),
+  studies: studies[0],
+  sheep: demos.find(({ field }) => field === 'flock'),
 };
 const { metafile } = await build({
   entryPoints: pages,
@@ -59,5 +71,10 @@ for (const [page, entry] of Object.entries(pages)) {
       '<script>/* app */</script>',
       `<script type="module" src="${publicPath}/${basename(js)}"></script>`,
     );
-  await writeFile(`${outdir}/${page}.html`, html);
+  // Keep one JS/CSS bundle per player, but give each share URL its own head
+  // before any JavaScript runs. Direct player links open their default scene.
+  const writePage = (file, scene) =>
+    writeFile(`${outdir}/${file}.html`, html.replace('<!-- metadata -->', renderHead(scene)));
+  await writePage(page, defaults[page]);
+  await Promise.all(variants[page].map((scene) => writePage(scene.slug, scene)));
 }

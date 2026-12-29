@@ -1,4 +1,11 @@
+import { shareMetadata } from '../../../share.mjs'
 import Link from 'next/link'
+
+export const metadata = shareMetadata(
+  '/keyframe-animations',
+  'Keyframe Animations',
+  'Explore three CSS animations with letters, orbits and a spinning coin.'
+)
 
 export default function KeyframeAnimations() {
   return (

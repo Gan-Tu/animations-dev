@@ -3,6 +3,7 @@ import test from 'node:test';
 import { access } from 'node:fs/promises';
 import nextConfig from '../../next.config.mjs';
 import { demos, studies, galleryRows } from '../catalog.mjs';
+import { renderHead } from '../metadata.mjs';
 import {
   advanceSpring,
   bookTarget,
@@ -40,20 +41,26 @@ test('Study shortcuts are stable and gallery entries have distinct public URLs',
   }
 });
 
-test('Next.js rewrites every study and original demo to exactly one matching player', async () => {
+test('Each player URL serves its own title, canonical link and preview without JavaScript', async () => {
   const routes = await nextConfig.rewrites();
-  for (const [entries, player] of [
-    [studies, '/pocket-objects/studies.html'],
-    [demos, '/pocket-objects/index.html'],
-  ]) {
-    for (const { slug } of entries) {
-      const matches = routes.filter(({ source }) => source === '/' + slug);
-      assert.deepEqual(
-        matches.map(({ destination }) => destination),
-        [player],
-        '/' + slug,
-      );
-    }
+  for (const scene of [...demos, ...studies]) {
+    const { slug, name } = scene;
+    const matches = routes.filter(({ source }) => source === '/' + slug);
+    assert.deepEqual(
+      matches.map(({ destination }) => destination),
+      ['/pocket-objects/' + slug + '.html'],
+    );
+    const head = renderHead(scene);
+    const url = 'https://animation.gan.dev/' + slug;
+    const image = 'https://animation.gan.dev/share/' + slug + '.jpg';
+    assert.ok(head.includes(`<title>${name} · Animations</title>`));
+    assert.ok(head.includes(`rel="canonical" href="${url}"`));
+    assert.ok(head.includes(`property="og:url" content="${url}"`));
+    assert.ok(head.includes(`property="og:title" content="${name}"`));
+    assert.ok(head.includes(`property="og:image" content="${image}"`));
+    assert.ok(head.includes(`name="twitter:image" content="${image}"`));
+    assert.match(head, /property="og:description" content="[^"]{20,}"/);
+    await access(new URL('../../public/share/' + slug + '.jpg', import.meta.url));
   }
 });
 

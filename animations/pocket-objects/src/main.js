@@ -1,5 +1,6 @@
 import './main.css';
 import { demos } from '../catalog.mjs';
+import { updateHead } from '../metadata.mjs';
 import { setupPicker } from './picker.js';
 import './tea.css';
 import './pills.css';
@@ -89,8 +90,8 @@ function layout() {
   const plain = document.querySelector('.plain');
   plain.hidden = !isField;
   plain.href = demo.field === 'flock' ? '/pocket-objects/sheep.html' : '/' + demo.slug + '?full';
-  document.title =
-    (single ? demos[selected].name : pairs[Math.floor(selected / 2)].textContent) + ' · Animations';
+  updateHead(demo);
+  if (!single) document.title = pairs[Math.floor(selected / 2)].textContent + ' · Animations';
   document.body.classList.toggle('single', single);
   document.body.classList.toggle('farm', isField);
   document.body.classList.toggle(

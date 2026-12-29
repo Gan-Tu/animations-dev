@@ -1,4 +1,11 @@
+import { shareMetadata } from '../../../../share.mjs'
 import "./styles.css";
+
+export const metadata = shareMetadata(
+  '/keyframe-animations/rotating-coin',
+  'Rotating Coin',
+  'See the edge of a gold coin as it spins in three dimensions.'
+)
 
 export default function Orbit() {
   return (

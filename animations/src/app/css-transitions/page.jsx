@@ -1,4 +1,11 @@
+import { shareMetadata } from '../../../share.mjs'
 import Link from 'next/link'
+
+export const metadata = shareMetadata(
+  '/css-transitions',
+  'CSS Transitions',
+  'Try four small interactions with cards, buttons and notifications.'
+)
 
 export default function CssTransitions() {
   return (

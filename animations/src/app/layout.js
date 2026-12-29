@@ -1,4 +1,5 @@
 import { Geist, Geist_Mono } from 'next/font/google'
+import { shareMetadata } from '../../share.mjs'
 import './globals.css'
 
 const geistSans = Geist({
@@ -12,8 +13,12 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata = {
-  title: 'Animations · Gan Tu',
-  description: 'An interactive collection of WebGL, Canvas and CSS animation experiments by Gan Tu.',
+  ...shareMetadata(
+    '/',
+    'Animations',
+    'An interactive collection of WebGL, Canvas and CSS animation experiments by Gan Tu.'
+  ),
+  icons: { apple: '/apple-touch-icon.png' },
 }
 
 export default function RootLayout({ children }) {

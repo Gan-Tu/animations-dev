@@ -1,4 +1,11 @@
+import { shareMetadata } from '../../../share.mjs'
 import './styles.css'
+
+export const metadata = shareMetadata(
+  '/stacked-cards',
+  'Stacked Cards',
+  'Watch three overlapping cards settle into a stack.'
+)
 
 const LENGTH = 3
 

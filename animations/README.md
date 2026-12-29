@@ -22,6 +22,7 @@ Run these commands inside `animations/` with Node.js 22 or 24 and npm.
 - [Homepage](src/app/page.js) and [gallery styles](src/app/page.module.css) control the previews and exercise links.
 - [Catalog](pocket-objects/catalog.mjs) supplies the names and slugs for the homepage, [route configuration](next.config.mjs) and players. The `studies` order sets the number keys. The first six entries in `demos` form three desktop pairs. The homepage arranges previews independently of these controls.
 - [Bundler](pocket-objects/build.mjs) writes both players, the standalone sheep loader, content-hashed assets and dependency licenses to `public/pocket-objects/`. Git ignores these generated files. The gallery thumbnails in [public/previews](public/previews/) are checked in as `<slug>.jpg`.
+- [Share metadata](share.mjs) uses `https://animation.gan.dev` and a 1200 × 630 JPEG in [public/share](public/share/) for each page. The bundler gives each scene its own HTML file so link previews work without JavaScript. Add the scene description in [metadata.mjs](pocket-objects/metadata.mjs) and save the image as `<slug>.jpg`. Full and paired views use the preview for the primary URL.
 
 ## Illustrated objects
 
