@@ -2,7 +2,7 @@ import * as T from 'three';
 import './sheep.css';
 import { actorAt, manualActorAt, percentAt, viewAt, manualTime, manualPercent } from './flock.js';
 import { createFlock, down, forward } from './sheep-model.js';
-import { createPasture } from './pasture.js';
+import { createPasture, pastureViewport } from './pasture.js';
 
 function meadow(host) {
   const renderer = new T.WebGLRenderer({
@@ -11,7 +11,6 @@ function meadow(host) {
     powerPreference: 'high-performance',
   });
   renderer.setClearColor(0, 0);
-  const canvas = renderer.domElement;
   renderer.domElement.setAttribute('aria-hidden', 'true');
   host.prepend(renderer.domElement);
   const scene = new T.Scene();
@@ -30,33 +29,9 @@ function meadow(host) {
   scene.add(sunlight);
   createPasture(scene);
   const flock = createFlock(scene);
-  let lastWidth = 0,
-    lastScreen = 0;
+  const sizeViewport = pastureViewport(host, renderer, camera);
   return (t, step, age, view) => {
-    // Keep the 4:3 composition but draw right up to wide screen edges.
-    // This also lets the flock enter from outside the design rectangle.
-    const w = host.clientWidth,
-      screen = document.documentElement.clientWidth;
-    if (w !== lastWidth || screen !== lastScreen) {
-      lastWidth = w;
-      lastScreen = screen;
-      const crop = Math.min(2.21, screen / w);
-      const width = w * crop;
-      const pixels = Math.round(
-        Math.min(2290, Math.max(840, width * Math.max(1.23, window.devicePixelRatio)))
-      );
-      canvas.style.width = width + 'px';
-      canvas.style.left = (w - width) / 2 + 'px';
-      renderer.setSize(pixels, Math.round((pixels * 424) / 564 / crop), false);
-      camera.left = -282 * crop;
-      camera.right = 282 * crop;
-      canvas.style.setProperty(
-        '--sides',
-        screen > width + 1
-          ? 'linear-gradient(to right,transparent,black 8%,black 92%,transparent)'
-          : 'linear-gradient(black,black)'
-      );
-    }
+    sizeViewport();
     const z = (212 - view.ground) / view.zoom / down;
     camera.position.set(view.center, 1000 * down, 1000 * forward + z);
     camera.lookAt(view.center, 0, z);
@@ -103,7 +78,13 @@ export function createSheep(host, options) {
     if (value.textContent !== pct + '%') value.textContent = pct + '%';
     label.setAttribute(
       'transform',
-      'translate(282 ' + view.ground + ') scale(' + view.zoom + ') translate(' + -view.center + ' -204)'
+      'translate(282 ' +
+        view.ground +
+        ') scale(' +
+        view.zoom +
+        ') translate(' +
+        -view.center +
+        ' -204)'
     );
   }
   const sizeObserver = new ResizeObserver(() => {

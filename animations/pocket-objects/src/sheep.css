@@ -5,6 +5,11 @@
   font-display: swap;
 }
 body.farm {
+  --muted: #786f61;
+  --hint: #685949;
+  --line: #c4bba9;
+  --fill-ink: #4b4339;
+  --track: #cfc5b4;
   --ink: #2c211b;
   --bg: #f1e9d7;
   color: var(--ink);
@@ -16,38 +21,42 @@ body.farm {
 .farm main {
   position: relative;
   justify-content: space-between;
+  height: 100dvh;
+  overflow: hidden;
 }
 .farm .stage {
   width: 100%;
   align-items: center;
   flex: 1;
+  min-height: 0;
 }
 .farm .toolbar {
   margin-top: clamp(41px, 5vh, 50px);
   color: var(--ink);
 }
 .farm :is(#switcher, #pairs) button {
-  color: #786f61;
+  color: var(--muted);
 }
 .farm :is(#switcher, #pairs) button[aria-pressed='true'] {
   color: var(--ink);
 }
 .farm .divider {
-  background: #c4bba9;
+  background: var(--line);
 }
 .farm #progress::-webkit-slider-runnable-track {
-  background: linear-gradient(to right, #4b4339 var(--fill), #cfc5b4 var(--fill));
+  background: linear-gradient(to right, var(--fill-ink) var(--fill), var(--track) var(--fill));
 }
 .farm #progress::-webkit-slider-thumb {
-  background: #4b4339;
+  background: var(--fill-ink);
 }
 .stage .device.pasture {
   width: min(100vw, max(520px, calc((100dvh - 165px) * 1.333)), 1300px);
   height: auto;
   aspect-ratio: 564/424;
+  min-height: 0;
   position: static;
 }
-#flock {
+.field {
   cursor: pointer;
   position: relative;
   display: block;
@@ -60,21 +69,21 @@ body.farm {
   isolation: isolate;
   outline-offset: -3px;
 }
-#flock > * {
+.field > * {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
 }
-#flock .lettering {
-  fill: #2d221b;
+.field .lettering {
+  fill: var(--ink);
   font-family: Pasture, system-ui, sans-serif;
   font-size: 22.3px;
   font-weight: 610;
   letter-spacing: -0.5px;
 }
-#flock .compatibility {
+.field .compatibility {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -92,7 +101,7 @@ body.farm {
   top: auto;
   bottom: calc(57px + max(10px, env(safe-area-inset-bottom)));
   height: 25px;
-  color: #685949;
+  color: var(--hint);
   font-family: Pasture, system-ui, sans-serif;
   letter-spacing: -0.28px;
 }
@@ -100,7 +109,7 @@ body.farm {
   .stage .device.pasture {
     width: 100vw;
   }
-  .farm #flock .lettering {
+  .farm .field .lettering {
     font-size: 23.75px;
   }
 }
@@ -111,6 +120,10 @@ body.farm {
     overflow: visible;
     display: flex;
     align-items: center;
+  }
+  .farm:not([data-scene='flock']) .stage .device.pasture {
+    width: min(97vw, calc((100dvh - 124px) * 1.5));
+    aspect-ratio: 564/362;
   }
   .farm .toolbar {
     margin-top: 4px;
@@ -129,7 +142,7 @@ body.farm {
   justify-content: center;
   overflow: hidden;
 }
-.only-sheep #flock {
+.only-sheep .field {
   width: min(100vw, max(800px, 133.333dvh), 1590px);
   flex-shrink: 0;
   max-width: 100vw;
@@ -139,20 +152,54 @@ body.farm {
   padding: 0;
   outline: none;
 }
-.only-sheep #flock:focus-visible {
+.only-sheep .field:focus-visible {
   outline: 2px solid #855d38;
   outline-offset: -6px;
 }
-#flock svg {
+.field svg {
   overflow: visible;
 }
-#flock canvas {
+#flock canvas,
+#dog canvas {
   --sides: linear-gradient(black, black);
   -webkit-mask-image: var(--sides), linear-gradient(transparent, #000 6%, #000 93%, transparent);
   -webkit-mask-composite: source-in;
   mask-image: var(--sides), linear-gradient(transparent, #000 6%, #000 93%, transparent);
   mask-composite: intersect;
 }
-.farm main {
-  overflow: hidden;
+
+body.farm[data-scene]:not([data-scene='flock']) {
+  background: var(--paper);
+  --muted: color-mix(in srgb, var(--ink) 63%, var(--paper));
+  --line: color-mix(in srgb, var(--ink) 20%, var(--paper));
+  --track: var(--line);
+  --fill-ink: var(--ink);
+  --hint: var(--ink);
+}
+body.farm[data-scene='ufo'] {
+  --ink: #f4f5ff;
+  --line: #3a4266;
+  --muted: #a9b6dd;
+  color-scheme: dark;
+}
+body.farm[data-scene='laundry'] {
+  --ink: #142d40;
+}
+.farm[data-scene='ufo'] :is(.player-nav, .toolbar) :is(button, a):hover {
+  color: #fff;
+  background: #ffffff13;
+}
+.field:not(#flock) {
+  touch-action: none;
+}
+.full :is(.toolbar, .player-nav, .hint) {
+  display: none;
+}
+.full main {
+  padding: 0;
+}
+.farm.full .stage .device.pasture {
+  width: min(100vw, 133dvh, 1590px);
+  height: auto;
+  aspect-ratio: 564/424;
 }

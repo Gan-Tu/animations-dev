@@ -3,8 +3,11 @@ import Link from 'next/link'
 import { demos } from '../../pocket-objects/catalog.mjs'
 import styles from './page.module.css'
 
-const [tea, pills, camera, claw, sheep] = demos
-const gallery = [sheep, tea, camera, claw, pills]
+const [tea, pills, camera, claw, sheep, dog, sushi, ufo, laundry] = demos
+const gallery = [sushi, ufo, laundry, dog, sheep, tea, camera, claw, pills].map((demo) => ({
+  ...demo,
+  shape: demo === sheep || demo === dog ? 'wide' : demo.field ? 'scene' : 'phone',
+}))
 
 const exercises = [
   {
@@ -56,7 +59,13 @@ export default function AnimationIndex() {
     <main className={styles.index}>
       <header className={styles.header}>
         <h1>
-          <svg width="48" height="40" viewBox="0 0 48 40" aria-hidden="true" className={styles.spring}>
+          <svg
+            width="48"
+            height="40"
+            viewBox="0 0 48 40"
+            aria-hidden="true"
+            className={styles.spring}
+          >
             {[12, 20, 28, 36].map((cx) => (
               <ellipse
                 key={cx}
@@ -78,14 +87,14 @@ export default function AnimationIndex() {
         </a>
       </header>
       <nav className={styles.gallery} aria-label="Interactive animations">
-        {gallery.map(({ slug, name }) => (
-          <a href={'/' + slug} className={styles.demo} key={slug}>
+        {gallery.map(({ slug, name, shape }, index) => (
+          <a href={'/' + slug} className={styles.demo} data-shape={shape} key={slug}>
             <div className={styles.preview}>
               <Image
                 src={`/previews/${slug}.jpg`}
-                width={slug === sheep.slug ? 1280 : 720}
+                width={shape === 'wide' ? 1280 : 720}
                 height={450}
-                priority={slug === sheep.slug}
+                priority={index < 3}
                 alt=""
                 unoptimized
               />

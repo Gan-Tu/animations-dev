@@ -5,6 +5,23 @@ import './pills.css';
 import './claw.css';
 import './camera.css';
 const get = (id) => document.getElementById(id);
+const picker = get('picker');
+const field = get('field');
+demos.forEach(({ name, tab, field: id }, i) => {
+  const button = document.createElement('button');
+  button.textContent = tab;
+  button.setAttribute('aria-label', name);
+  get('switcher').append(button);
+  picker.add(new Option(name, String(i)));
+  if (!id) return;
+  const section = field.content.firstElementChild.cloneNode(true);
+  section.setAttribute('aria-label', name);
+  const host = section.querySelector('button');
+  host.id = id;
+  host.setAttribute('aria-label', 'Take control of ' + name);
+  field.before(section);
+});
+picker.onchange = () => navigate(Number(picker.value), false);
 const devices = [...document.querySelectorAll('.device')];
 const tabs = [...get('switcher').children];
 const play = get('play'),
@@ -17,8 +34,8 @@ const startingIndex = () => {
   return index < 0 ? 2 : index;
 };
 const pairRequested = () => new URLSearchParams(location.search).has('pair');
-let paired = pairRequested();
 let selected = startingIndex(),
+  paired = pairRequested() && !demos[selected].field,
   single = false,
   manual = false,
   playing = !reduced.matches;
@@ -29,6 +46,7 @@ let last = 0,
   frame = 0;
 
 devices.forEach((device, i) => {
+  tabs[i].setAttribute('aria-controls', device.querySelector('.scene, .field').id);
   tabs[i].onclick = () => navigate(i);
   const shell = device.querySelector('.shell');
   if (!shell) return;
@@ -40,7 +58,7 @@ devices.forEach((device, i) => {
   device.querySelector('.screen').append(get('chrome').content.cloneNode(true));
 });
 function navigate(i, showPair = paired, push = true) {
-  showPair = showPair && i !== 4;
+  showPair = showPair && !demos[i].field;
   if (i === selected && paired === showPair) return;
   const sceneChanged = paired ? Math.floor(selected / 2) !== Math.floor(i / 2) : i !== selected;
   selected = i;
@@ -61,15 +79,27 @@ function layout() {
   const insets = getComputedStyle(document.querySelector('main'));
   const padding = parseFloat(insets.paddingBottom) + parseFloat(insets.paddingTop);
   const narrow = w < 620 || (w < 760 && h > w * 1.22);
-  single = !paired || narrow || selected === 4;
-  get('mode').hidden = narrow || selected === 4;
+  const demo = demos[selected];
+  const isField = !!demo.field;
+  single = !paired || narrow || isField;
+  picker.value = String(selected);
+  document.querySelector('.compact-nav span').textContent = demo.name;
+  get('mode').hidden = narrow || isField;
   get('mode').textContent = single ? 'Show pair' : 'Single view';
-  document.querySelector('.plain').hidden = narrow || selected !== 4;
+  const plain = document.querySelector('.plain');
+  plain.hidden = !isField;
+  plain.href = demo.field === 'flock' ? '/pocket-objects/sheep.html' : '/' + demo.slug + '?full';
   document.title =
     (single ? demos[selected].name : pairs[Math.floor(selected / 2)].textContent) + ' · Animations';
   document.body.classList.toggle('single', single);
-  document.body.classList.toggle('farm', selected === 4);
-  document.querySelector('meta[name=theme-color]').content = selected === 4 ? '#f1e9d7' : '#ffffff';
+  document.body.classList.toggle('farm', isField);
+  document.body.classList.toggle(
+    'full',
+    isField && new URLSearchParams(location.search).has('full')
+  );
+  document.body.dataset.scene = demo.field || '';
+  document.body.style.setProperty('--paper', demo.color || '#fff');
+  document.querySelector('meta[name=theme-color]').content = demo.color || '#ffffff';
   pairs.forEach((btn, i) => btn.setAttribute('aria-pressed', i === Math.floor(selected / 2)));
   devices.forEach((device, i) => {
     device.hidden = single ? i !== selected : Math.floor(i / 2) !== Math.floor(selected / 2);
@@ -180,6 +210,10 @@ const factories = [
   async () => (await import('./camera.js')).createCamera(get('camera'), opts(2)),
   async () => (await import('./claw.js')).createClaw(get('claw'), opts(3)),
   async () => (await import('./sheep.js')).createSheep(get('flock'), opts(4)),
+  async () => (await import('./good-boy.js')).createGoodBoy(get('dog'), opts(5)),
+  async () => (await import('./sushi.js')).createSushi(get('sushi'), opts(6)),
+  async () => (await import('./ufo.js')).createUfo(get('ufo'), opts(7)),
+  async () => (await import('./laundry.js')).createLaundry(get('laundry'), opts(8)),
 ];
 
 async function loadScene(i) {
@@ -197,10 +231,10 @@ async function loadScene(i) {
     const message = document.createElement('p');
     message.className = 'compatibility';
     message.textContent =
-      i === 0 || i === 4
+      i === 0 || (demos[i].field && demos[i].field !== 'ufo')
         ? 'This scene needs WebGL 2. Check hardware acceleration and reload the page.'
         : 'The scene could not load. Check your connection and reload the page.';
-    device.querySelector('.scene, #flock').replaceChildren(message);
+    device.querySelector('.scene, .field').replaceChildren(message);
   } finally {
     device.removeAttribute('aria-busy');
     pending[i] = false;
@@ -220,7 +254,7 @@ function init() {
     setPlaying(false);
   });
   document.addEventListener('keydown', (e) => {
-    if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
+    if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented || e.target === picker) return;
     if (e.code === 'Space' && e.target.tagName !== 'BUTTON') {
       e.preventDefault();
       if (!e.repeat) toggle();

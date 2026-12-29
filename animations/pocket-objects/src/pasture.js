@@ -135,7 +135,7 @@ function turf() {
   );
 }
 
-function grain() {
+export function grain() {
   const w = 128,
     h = 256;
   const data = new Uint8Array(w * h * 4);
@@ -261,10 +261,45 @@ function fenceShadow() {
   return mesh;
 }
 
-export function createPasture(scene) {
+export function createPasture(scene, { withFence = true } = {}) {
   const group = new THREE.Group();
   group.name = 'Pasture';
-  group.add(turfBed(), turf(), fence(), fenceShadow());
+  group.add(turfBed(), turf());
+  if (withFence) group.add(fence(), fenceShadow());
   scene.add(group);
   return group;
+}
+
+// Both pasture scenes move past the 4:3 design bounds as the camera pans.
+// Extend the drawing buffer to the edge of the window to avoid a visible crop.
+export function pastureViewport(host, renderer, camera) {
+  const canvas = renderer.domElement;
+  let lastWidth = 0,
+    lastScreen = 0;
+  return () => {
+    // Keep the 4:3 composition but draw right up to wide screen edges.
+    // This also lets the flock enter from outside the design rectangle.
+    const w = host.clientWidth,
+      screen = document.documentElement.clientWidth;
+    if (w && (w !== lastWidth || screen !== lastScreen)) {
+      lastWidth = w;
+      lastScreen = screen;
+      const crop = Math.min(2.21, screen / w);
+      const width = w * crop;
+      const pixels = Math.round(
+        Math.min(2290, Math.max(840, width * Math.max(1.23, window.devicePixelRatio)))
+      );
+      canvas.style.width = width + 'px';
+      canvas.style.left = (w - width) / 2 + 'px';
+      renderer.setSize(pixels, Math.round((pixels * 424) / 564 / crop), false);
+      camera.left = -282 * crop;
+      camera.right = 282 * crop;
+      canvas.style.setProperty(
+        '--sides',
+        screen > width + 1
+          ? 'linear-gradient(to right,transparent,black 8%,black 92%,transparent)'
+          : 'linear-gradient(black,black)'
+      );
+    }
+  };
 }

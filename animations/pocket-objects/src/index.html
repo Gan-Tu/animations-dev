@@ -21,12 +21,12 @@
     <button aria-controls="flock">Counting Sheep</button>
   </nav>
   <nav id="switcher" aria-label="Choose animation">
-    <button aria-controls="tea" aria-pressed="true">Tea</button>
-    <button aria-controls="organizer" aria-pressed="false">Pills</button>
-    <button aria-controls="camera" aria-pressed="false">Camera</button>
-    <button aria-controls="claw" aria-pressed="false">Claw</button>
-    <button aria-controls="flock" aria-pressed="false">Sheep</button>
   </nav>
+  <label class="compact-nav">
+    <span></span>
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <select id="picker" aria-label="Choose animation"></select>
+  </label>
   <button id="mode" type="button">Show pair</button>
   <a class="plain" href="/pocket-objects/sheep.html">Full view</a>
   </header>
@@ -55,10 +55,12 @@
       </div>
       <p class="hint" aria-live="polite"></p>
     </section>
-    <section class="device pasture" aria-label="Counting Sheep" hidden>
-      <button id="flock" aria-label="Take control of the flock"></button>
-      <p class="hint" aria-live="polite"></p>
-    </section>
+    <template id="field">
+      <section class="device pasture" hidden>
+        <button class="field"></button>
+        <p class="hint" aria-live="polite"></p>
+      </section>
+    </template>
   </div>
   <div class="toolbar" role="group" aria-label="Animation controls">
     <button id="play" aria-label="Pause" title="Pause (Space)">
