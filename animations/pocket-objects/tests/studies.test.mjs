@@ -148,7 +148,7 @@ for (const [w, h] of [
 test('Both pickers and the gallery lead with the objects and switches, then studies and loaders', async () => {
   const rows = galleryRows.flatMap(([, entries]) => entries);
   assert.deepEqual(
-    rows.slice(0, 8).map(({ slug }) => slug),
+    rows.slice(0, 9).map(({ slug }) => slug),
     [
       'tea-timer',
       'pill-organizer',
@@ -156,12 +156,13 @@ test('Both pickers and the gallery lead with the objects and switches, then stud
       'lucky-claw',
       'paper-toss',
       'gull-island',
+      'workout',
       'solar-switch',
       'matchstick',
     ],
   );
-  assert.deepEqual(new Set(rows.slice(8, 15)), new Set(studies));
-  assert.deepEqual(new Set(rows.slice(15)), new Set(demos.slice(8)));
+  assert.deepEqual(new Set(rows.slice(9, 16)), new Set(studies));
+  assert.deepEqual(new Set(rows.slice(16)), new Set(demos.slice(9)));
   assert.equal(rows.length, new Set(rows).size);
   for (const { slug } of rows) {
     await access(new URL('../../public/previews/' + slug + '.jpg', import.meta.url));

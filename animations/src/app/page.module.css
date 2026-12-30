@@ -89,8 +89,12 @@
   display: block;
   grid-column: span 4;
 }
-.demo[data-shape='wide'] {
+.demo[data-shape='wide'],
+.demo[data-shape='switch'] {
   grid-column: span 6;
+}
+.demo[data-shape='switch'] .preview {
+  aspect-ratio: 2;
 }
 .demo[data-shape='compact'],
 .demo[data-shape='phone'] {
@@ -480,8 +484,12 @@
     grid-column: span 2;
   }
   .demo[data-shape='compact'],
-  .demo[data-shape='phone'] {
+  .demo[data-shape='phone'],
+  .demo[data-shape='switch'] {
     grid-column: span 1;
+  }
+  .demo[data-shape='switch'] .preview {
+    aspect-ratio: 1.35;
   }
 }
 @media (max-width: 520px) {

@@ -2,7 +2,7 @@
 
 [Live gallery](https://animations-dev-seven.vercel.app/) · [Demo links and controls](../README.md)
 
-The Next.js App Router serves the gallery and the original exercises. The gallery shows still previews of 20 animations. Next.js rewrites each scene URL to one of two standalone players built with esbuild. The seven motion studies share a player with a **Play all** sequence. The other 13 demos use a player with a seekable timeline. Each player loads in its own document when a visitor opens a scene.
+The Next.js App Router serves the gallery and the original exercises. The gallery shows still previews of 21 animations. Next.js rewrites each scene URL to one of two standalone players built with esbuild. The seven motion studies share a player with a **Play all** sequence. The other 14 demos use a player with a seekable timeline. Each player loads in its own document when a visitor opens a scene.
 
 ## Commands
 
@@ -26,7 +26,7 @@ Run these commands inside `animations/` with Node.js 22 or 24 and npm.
 
 ## Illustrated objects
 
-The [original player](pocket-objects/src/main.js) advances a seekable 12-second clock. Manual mode gives each scene its own state. The [source directory](pocket-objects/src/) holds the editable HTML, styles, JavaScript, shaders and artwork. The six illustrated objects, two switches and five animated loaders share this player.
+The [original player](pocket-objects/src/main.js) advances a seekable 12-second clock. Manual mode gives each scene its own state. The [source directory](pocket-objects/src/) holds the editable HTML, styles, JavaScript, shaders and artwork. The seven illustrated objects, two switches and five animated loaders share this player.
 
 | Scene | Implementation |
 | --- | --- |
@@ -36,6 +36,7 @@ The [original player](pocket-objects/src/main.js) advances a seekable 12-second 
 | [Lucky Claw](pocket-objects/src/claw.js) | Canvas draws the cabinet and mechanical claw. Joystick position determines which toy is captured. |
 | [Paper Toss](pocket-objects/src/paper.js) | A textured sheet folds into a ball around the pointer. A [timed arc](pocket-objects/src/paper-motion.js) carries it into a tapered wire basket. |
 | [Gull Island](pocket-objects/src/island.js) | A [shader](pocket-objects/src/island.glsl) floods the sandbar and shifts the light as the [tide clock](pocket-objects/src/tide.js) advances. |
+| [Cable Workout](pocket-objects/src/workout.js) | A [canvas machine](pocket-objects/src/workout-art.js) moves the selected plates and grip by the same distance. The [motion model](pocket-objects/src/workout-motion.js) counts returned pulls and tracks sets in memory. Use the arrow keys on the pin and Enter on the grip. |
 
 ## Animated switches
 

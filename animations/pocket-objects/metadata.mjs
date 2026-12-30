@@ -8,6 +8,7 @@ const descriptions = {
   'lucky-claw': 'Line up the claw, press Drop and see which plush toy you can catch.',
   'paper-toss': 'Crumple each finished task and toss it into a wire basket.',
   'gull-island': 'Drag the tide curve to uncover a path to Gull Island and walk back by moonlight.',
+  workout: 'Set the blue pin, pull the rope to lift the stack and swap attachments between sets.',
   'solar-switch': 'Collapse the sun into a black hole and bring it back in a swirl of sparks.',
   matchstick: 'Strike the match, watch the flame flicker and tap again to blow it out.',
   'counting-sheep': 'Help the last sheep over the fence, then scatter the flock.',

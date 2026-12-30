@@ -1,6 +1,6 @@
 # Animations
 
-[Open the gallery](https://animations-dev-seven.vercel.app/) to explore 20 interactive animations and eight CSS exercises. Try six illustrated phone scenes and two switches, watch seven motion studies and take control of five animated loaders.
+[Open the gallery](https://animation.gan.dev/) to explore 21 interactive animations and eight CSS exercises. Try seven illustrated phone scenes and two switches, watch seven motion studies and take control of five animated loaders.
 
 [![Animation gallery with a teacup, a pill organizer, an instant camera, a claw machine and the motion studies](docs/gallery.jpg)](https://animations-dev-seven.vercel.app/)
 
@@ -16,6 +16,7 @@ Choose **Try it** to take control, or drag the timeline to see how a scene moves
 | [Lucky Claw](https://animations-dev-seven.vercel.app/lucky-claw) | Tap a plush or move the joystick to aim, then press **DROP**. |
 | [Paper Toss](https://animations-dev-seven.vercel.app/paper-toss) | Hold a task to crumple the paper, then release to toss it. Finish five tasks to tip out the basket. |
 | [Gull Island](https://animations-dev-seven.vercel.app/gull-island) | Drag the tide curve to uncover a sandbar, cross to the island and walk back by moonlight. |
+| [Cable Workout](https://animation.gan.dev/workout) | Slide the blue pin, then pull and release the grip or tap it for a rep. Tap the count to finish a set. Swap attachments and check **Sets** and **Stats** for this session. |
 
 On a larger screen, use **Show pair** for [Tea & Pills](https://animations-dev-seven.vercel.app/tea-timer?pair), [Camera & Claw](https://animations-dev-seven.vercel.app/instant-camera?pair) or [Paper & Tides](https://animations-dev-seven.vercel.app/paper-toss?pair). On phones, tap the scene name at the top to switch animations.
 
@@ -92,6 +93,8 @@ npm run dev
 Visit [localhost:3000](http://localhost:3000). See the [development guide](animations/README.md) for the source layout, tests and production build.
 
 ## Credits
+
+Cable Workout is inspired by the weight machine in [Rehan Ahmed’s workout demo](https://x.com/rehanxahmed/status/2138173084058464466).
 
 Paper Toss and Gull Island interpret [Rehan Ahmed’s second pair of personal apps](https://x.com/rehanxahmed/status/2137842941037338966). The switches take inspiration from [Vaishnavi’s black hole toggle](https://x.com/geekyvaishnavi/status/2137659457492627648) and [Ziang’s match](https://x.com/angzi0520/status/2137928805566308547). Gull Island uses a generated coastal illustration with real-time water and lighting.
 

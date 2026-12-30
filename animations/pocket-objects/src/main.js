@@ -7,6 +7,7 @@ import './pills.css';
 import './claw.css';
 import './camera.css';
 import './shore.css';
+import './workout.css';
 const get = (id) => document.getElementById(id);
 const picker = setupPicker(demos, (index) => navigate(index, false));
 const field = get('field');
@@ -30,13 +31,14 @@ const play = get('play'),
   progress = get('progress');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const pairs = [...get('pairs').children];
+const hasPair = (index) => index < pairs.length * 2;
 const startingIndex = () => {
   const index = demos.findIndex(({ slug }) => location.pathname === '/' + slug);
   return index < 0 ? 2 : index;
 };
 const pairRequested = () => new URLSearchParams(location.search).has('pair');
 let selected = startingIndex(),
-  paired = pairRequested() && !demos[selected].field,
+  paired = pairRequested() && hasPair(selected),
   single = false,
   manual = false,
   playing = !reduced.matches;
@@ -59,7 +61,7 @@ devices.forEach((device, i) => {
   device.querySelector('.screen').append(get('chrome').content.cloneNode(true));
 });
 function navigate(i, showPair = paired, push = true) {
-  showPair = showPair && !demos[i].field;
+  showPair = showPair && hasPair(i);
   if (i === selected && paired === showPair) return;
   const sceneChanged = paired ? Math.floor(selected / 2) !== Math.floor(i / 2) : i !== selected;
   selected = i;
@@ -85,7 +87,7 @@ function layout() {
   single = !paired || narrow || isField;
   picker.value = demo.slug;
   document.querySelector('.compact-nav span').textContent = demo.name;
-  get('mode').hidden = narrow || isField;
+  get('mode').hidden = narrow || !hasPair(selected);
   get('mode').textContent = single ? 'Show pair' : 'Single view';
   const plain = document.querySelector('.plain');
   plain.hidden = !isField;
@@ -212,13 +214,14 @@ const factories = [
   async () => (await import('./claw.js')).createClaw(get('claw'), opts(3)),
   async () => (await import('./paper.js')).createPaper(get('paper'), opts(4)),
   async () => (await import('./island.js')).createIsland(get('island'), opts(5)),
-  async () => (await import('./switch.js')).createSwitch(get('solar'), opts(6)),
-  async () => (await import('./switch.js')).createSwitch(get('match'), opts(7)),
-  async () => (await import('./sheep.js')).createSheep(get('flock'), opts(8)),
-  async () => (await import('./good-boy.js')).createGoodBoy(get('dog'), opts(9)),
-  async () => (await import('./sushi.js')).createSushi(get('sushi'), opts(10)),
-  async () => (await import('./ufo.js')).createUfo(get('ufo'), opts(11)),
-  async () => (await import('./laundry.js')).createLaundry(get('laundry'), opts(12)),
+  async () => (await import('./workout.js')).createWorkout(get('workout'), opts(6)),
+  async () => (await import('./switch.js')).createSwitch(get('solar'), opts(7)),
+  async () => (await import('./switch.js')).createSwitch(get('match'), opts(8)),
+  async () => (await import('./sheep.js')).createSheep(get('flock'), opts(9)),
+  async () => (await import('./good-boy.js')).createGoodBoy(get('dog'), opts(10)),
+  async () => (await import('./sushi.js')).createSushi(get('sushi'), opts(11)),
+  async () => (await import('./ufo.js')).createUfo(get('ufo'), opts(12)),
+  async () => (await import('./laundry.js')).createLaundry(get('laundry'), opts(13)),
 ];
 
 async function loadScene(i) {
