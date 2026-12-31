@@ -2,7 +2,7 @@
 
 [Live gallery](https://animations-dev-seven.vercel.app/) · [Demo links and controls](../README.md)
 
-The Next.js App Router serves the gallery and the original exercises. The gallery shows still previews of 26 demos. Next.js rewrites each scene URL to one of two standalone players built with esbuild. The seven motion studies share a player with a **Play all** sequence. The other 19 demos use a player with a seekable timeline. Each player loads in its own document when a visitor opens a scene.
+The Next.js App Router serves the gallery and the original exercises. The gallery shows still previews of 27 demos. Next.js rewrites each scene URL to one of two standalone players built with esbuild. The seven motion studies share a player with a **Play all** sequence. The other 20 demos use a player with a seekable timeline. Each player loads in its own document when a visitor opens a scene.
 
 ## Commands
 
@@ -26,7 +26,7 @@ Run these commands inside `animations/` with Node.js 22 or 24 and npm.
 
 ## Illustrated objects
 
-The [original player](pocket-objects/src/main.js) advances a seekable clock. It defaults to 12 seconds, with scene-specific durations in the catalog. Manual mode gives each scene its own state. The [source directory](pocket-objects/src/) holds the editable HTML, styles, JavaScript, shaders and artwork. The seven illustrated objects, calendar, weather dial, switches and six animated loaders share this player.
+The [original player](pocket-objects/src/main.js) advances a seekable clock. It defaults to 12 seconds, with scene-specific durations in the catalog. Manual mode gives each scene its own state. The [source directory](pocket-objects/src/) holds the editable HTML, styles, JavaScript, shaders and artwork. The seven illustrated objects, calendar, weather dial, switches, pinball and six animated loaders share this player.
 
 | Scene | Implementation |
 | --- | --- |
@@ -53,6 +53,10 @@ The [weather widget](pocket-objects/src/weather.js) places five interactive read
 [Playful Switches](pocket-objects/src/faces.js) pairs two independent controls with a shared [timeline](pocket-objects/src/faces-motion.js) and [canvas illustrations](pocket-objects/src/faces-art.js). Delete and Undo affect only the animation.
 
 [Solar Switch](pocket-objects/src/solar.glsl) and [Matchstick](pocket-objects/src/match.glsl) combine procedural shaders with a canvas particle layer. The [switch controller](pocket-objects/src/switch.js) and [motion functions](pocket-objects/src/switch-motion.js) drive both timeline scrubbing and manual input. Open `/solar-switch?full` or `/matchstick?full` to hide the controls.
+
+## Elastic Pinball
+
+[Elastic Pinball](pocket-objects/src/pinball.js) uses the same [fixed-step simulation](pocket-objects/src/pinball-motion.js) for timeline playback and live play. The [canvas renderer](pocket-objects/src/pinball-art.js) stretches the cabinet on hard side shots. Use the two buttons or the left and right arrow keys to work the flippers.
 
 ## Motion studies
 

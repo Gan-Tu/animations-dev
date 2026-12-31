@@ -1,6 +1,6 @@
 # Animations
 
-[Open the gallery](https://animation.gan.dev/) to explore 26 interactive demos and eight CSS exercises. Try the illustrated objects, calendar, weather dial and switches, watch seven motion studies and take control of six animated loaders.
+[Open the gallery](https://animation.gan.dev/) to explore 27 interactive demos and eight CSS exercises. Play pinball, try the illustrated objects, calendar, weather dial and switches, watch seven motion studies and take control of six animated loaders.
 
 [![Animation gallery with a teacup, a pill organizer, an instant camera, a claw machine and the motion studies](docs/gallery.jpg)](https://animations-dev-seven.vercel.app/)
 
@@ -40,6 +40,10 @@ All four demos support **Full view**. Solar Switch and Matchstick use WebGL 2 an
 | [Matchstick](https://animations-dev-seven.vercel.app/matchstick) | Strike the match to the right. Tap again to blow it out and watch the smoke curl away. |
 | [Playful Switches](https://animation.gan.dev/playful-switches) | Tap the sleepy face to tuck it in. Hold **Delete** on the second control for two seconds. Release early to see its relief, or choose **Undo** to bring it back. |
 | [Windshield Wiper](https://animation.gan.dev/windshield-wiper) | Tap the left button for one sweep. Turn on **Auto** to keep wiping as the rain returns. Use Tab and Enter or Space to operate either button. |
+
+## Elastic Pinball
+
+In [Elastic Pinball](https://animation.gan.dev/elastic-pinball), tap the two buttons or press **←** and **→** to control the flippers. Hit a side wall hard enough to stretch the cabinet and earn bonus points. If the ball slips between the flippers, a new one launches automatically.
 
 ## Motion studies
 
@@ -104,6 +108,8 @@ npm run dev
 Visit [localhost:3000](http://localhost:3000). See the [development guide](animations/README.md) for the source layout, tests and production build.
 
 ## Credits
+
+[The pinball animation by 阿零 (@awe0_io)](https://x.com/awe0_io/status/2138525541598970317) inspired Elastic Pinball.
 
 Windshield Wiper takes inspiration from [Mayank Kinger’s animation](https://x.com/kingermayank/status/2137216945845858626), [shared by @guanmo_ai](https://x.com/guanmo_ai/status/2138424901740724710).
 

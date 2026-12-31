@@ -13,6 +13,7 @@ import './faces.css';
 import './weather.css';
 import './birds.css';
 import './wiper.css';
+import './pinball.css';
 const get = (id) => document.getElementById(id);
 const picker = setupPicker(demos, (index) => navigate(index, false));
 const field = get('field');
@@ -26,7 +27,7 @@ demos.forEach(({ name, tab, field: id }) => {
   section.setAttribute('aria-label', name);
   // Multi-control scenes provide their own native buttons.
   const host = document.createElement(
-    ['calendar', 'faces', 'weather', 'wiper'].includes(id) ? 'div' : 'button',
+    ['calendar', 'faces', 'weather', 'wiper', 'pinball'].includes(id) ? 'div' : 'button',
   );
   host.className = 'field';
   host.id = id;
@@ -239,6 +240,7 @@ const factories = [
   async () => (await import('./weather.js')).createWeather(get('weather'), opts(16)),
   async () => (await import('./birds.js')).createBirdLoader(get('birds'), opts(17)),
   async () => (await import('./wiper.js')).createWiper(get('wiper'), opts(18)),
+  async () => (await import('./pinball.js')).createPinball(get('pinball'), opts(19)),
 ];
 
 async function loadScene(i) {

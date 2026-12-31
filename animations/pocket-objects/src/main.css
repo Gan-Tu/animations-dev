@@ -352,6 +352,8 @@ main {
 #switcher {
   display: none;
   gap: 4px;
+  /* Balance the wider gallery link on the left against Full view. */
+  margin-left: 48px;
   margin-bottom: 8px;
   z-index: 5;
 }
