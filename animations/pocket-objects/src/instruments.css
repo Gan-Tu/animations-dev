@@ -1,0 +1,35 @@
+body.farm:is(
+    [data-scene='alarms'],
+    [data-scene='months'],
+    [data-scene='cabin'],
+    [data-scene='widgets'],
+    [data-scene='hours'],
+    [data-scene='fares'],
+    [data-scene='hold']
+  )
+  .stage
+  .device.pasture {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  min-width: 0;
+}
+:is(#alarms, #months, #cabin, #widgets, #hours, #fares, #hold) {
+  cursor: default;
+  container-type: inline-size;
+  font-family: Inter, system-ui, sans-serif;
+}
+:is(#alarms, #months, #cabin, #widgets, #hours, #fares, #hold) > div {
+  pointer-events: auto;
+}
+:is(#alarms, #months, #cabin, #widgets, #hours, #fares, #hold) :is(button, [role='slider']) {
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+:is(#alarms, #months, #cabin, #widgets, #hours, #fares, #hold) :focus-visible {
+  outline: 2px solid #2e88ff;
+  outline-offset: 3px;
+}

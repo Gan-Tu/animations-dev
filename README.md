@@ -1,6 +1,6 @@
 # Animations
 
-[Open the gallery](https://animation.gan.dev/) to explore 27 interactive demos and eight CSS exercises. Play pinball, try the illustrated objects, calendar, weather dial and switches, watch seven motion studies and take control of six animated loaders.
+[Open the gallery](https://animation.gan.dev/) to explore 34 interactive demos and eight CSS exercises. Play pinball, try the illustrated objects, calendar, weather dial and switches, watch seven motion studies and take control of six animated loaders.
 
 [![Animation gallery with a teacup, a pill organizer, an instant camera, a claw machine and the motion studies](docs/gallery.jpg)](https://animations-dev-seven.vercel.app/)
 
@@ -21,6 +21,20 @@ Choose **Try it** to take control, or drag the timeline to see how a scene moves
 On a larger screen, use **Show pair** for [Tea & Pills](https://animations-dev-seven.vercel.app/tea-timer?pair), [Camera & Claw](https://animations-dev-seven.vercel.app/instant-camera?pair) or [Paper & Tides](https://animations-dev-seven.vercel.app/paper-toss?pair). On phones, tap the scene name at the top to switch animations.
 
 The camera uses illustrated landscapes and requires no camera permissions. The timers, pill counts, tasks and tide times are simulated. Tea Timer, Paper Toss and Gull Island need WebGL 2.
+
+## Interactive controls
+
+Use the share icon beside **Try it** to share the current demo or copy its link. The alarms, flight details, fares and widget readings are simulated.
+
+| Open a demo | Try this |
+| --- | --- |
+| [Alarm Shift](https://animation.gan.dev/alarm-shift) | Turn the wheel to move all three alarms in five-minute steps. Tap **Done** or **Undo**. |
+| [Window Seat](https://animation.gan.dev/window-seat) | Drag along the flight path to move the sunlight. Pick a seat and confirm it. |
+| [Month Wheel](https://animation.gan.dev/month-wheel) | Spin the dial or use the arrows to change months. Drag a range or tap a start and end date, even across months. |
+| [Circular Widgets](https://animation.gan.dev/circular-widgets) | Tap any of the nine dials to pause or resume it. Drag horizontally to scrub just that dial. |
+| [Opening Hours](https://animation.gan.dev/opening-hours) | Drag the two handles together. They keep a minimum opening time of one hour. |
+| [Fare Grid](https://animation.gan.dev/fare-grid) | Adjust the nights filter at either end or drag the whole interval. Explore a date pair and tap to lock the fare. |
+| [Hold to Delete](https://animation.gan.dev/hold-to-delete) | Hold for 1.5 seconds or release early to cancel. The button resets automatically and never deletes data. |
 
 ## Liquid Calendar
 
@@ -108,6 +122,8 @@ npm run dev
 Visit [localhost:3000](http://localhost:3000). See the [development guide](animations/README.md) for the source layout, tests and production build.
 
 ## Credits
+
+The interactive controls take inspiration from [@peterdev934’s alarm wheel](https://x.com/peterdev934/status/2138647854646211022), [@PostiauxCharles’s seat picker](https://x.com/PostiauxCharles/status/2138587958630285533), [@MdhabiburR90253’s calendar](https://x.com/MdhabiburR90253/status/2138619331579895827), [@noechague’s circular complications, shared by @saveddesign](https://x.com/saveddesign/status/2138681598988198030), [@bhaskarrbuilds’s range slider](https://x.com/bhaskarrbuilds/status/2138553244439691671), [@mostreliabledev’s fare grid](https://x.com/mostreliabledev/status/2138633805132943790) and [@aaapinen’s hold button](https://x.com/aaapinen/status/2138632516240294393). Window Seat uses a generated illustration of the Atlantic.
 
 [The pinball animation by 阿零 (@awe0_io)](https://x.com/awe0_io/status/2138525541598970317) inspired Elastic Pinball.
 

@@ -27,6 +27,13 @@ export const demos = [
   { slug: 'birds-on-a-wire', name: 'Birds on a Wire', tab: 'Birds', field: 'birds', color: '#c0dbfa', duration: 9.75 },
   { slug: 'windshield-wiper', name: 'Windshield Wiper', tab: 'Wiper', field: 'wiper', color: '#eff1f0', duration: 8.8 },
   { slug: 'elastic-pinball', name: 'Elastic Pinball', tab: 'Pinball', field: 'pinball', color: '#e5e8f0' },
+  { slug: 'alarm-shift', name: 'Alarm Shift', tab: 'Alarms', field: 'alarms', color: '#0d0d10', duration: 8.5 },
+  { slug: 'window-seat', name: 'Window Seat', tab: 'Seat', field: 'cabin', color: '#f0f0f0', duration: 16.25 },
+  { slug: 'month-wheel', name: 'Month Wheel', tab: 'Month', field: 'months', color: '#ececed', duration: 10 },
+  { slug: 'circular-widgets', name: 'Circular Widgets', tab: 'Widgets', field: 'widgets', color: '#fff', duration: 8 },
+  { slug: 'opening-hours', name: 'Opening Hours', tab: 'Hours', field: 'hours', color: '#c7c9ca', duration: 10.83 },
+  { slug: 'fare-grid', name: 'Fare Grid', tab: 'Fares', field: 'fares', color: '#f0efec', duration: 18.28 },
+  { slug: 'hold-to-delete', name: 'Hold to Delete', tab: 'Hold', field: 'hold', color: '#fafafa', duration: 5.4 },
 ]
 
 // These full-screen studies share a continuous motion player and an optional reel.
@@ -42,12 +49,15 @@ export const studies = [
 
 // Share the homepage order with both mobile pickers. Desktop keyboard shortcuts
 // and the two-device pairing still follow the order of their own player.
-const [tea, pills, camera, claw, paper, island, workout, solar, match, sheep, dog, sushi, ufo, laundry, calendar, faces, weather, birds, wiper, pinball] = demos
+const [tea, pills, camera, claw, paper, island, workout, solar, match, sheep, dog, sushi, ufo, laundry,
+  calendar, faces, weather, birds, wiper, pinball, alarms, seat, months, widgets, hours, fares, hold] = demos
 const [passes, path, books, float, boxes, assembly, network] = studies
 export const galleryRows = [
   ['phone', [tea, pills, camera, claw]],
   ['phone', [paper, island, workout, calendar]],
+  ['compact', [alarms, seat, months, widgets]],
   ['compact', [solar, match, faces, weather]],
+  ['scene', [hours, fares, hold]],
   ['compact', [wiper, pinball, passes, books]],
   ['scene', [network, path, float]],
   ['scene', [boxes, assembly, birds]],

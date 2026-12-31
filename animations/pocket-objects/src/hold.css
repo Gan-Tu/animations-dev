@@ -1,0 +1,53 @@
+#hold {
+  width: min(78vw, 44dvh, 410px);
+  aspect-ratio: 3;
+}
+#hold button {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 99px;
+  overflow: hidden;
+  background: #e9e9e9;
+  color: #303030;
+  font:
+    510 9.65cqw Inter,
+    sans-serif;
+  letter-spacing: -0.05em;
+  transition: transform 0.2s var(--ease);
+  user-select: none;
+}
+#hold button div,
+#hold button span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4.5cqw;
+}
+#hold svg {
+  width: 10.6cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+#hold button div {
+  background: #ef392d;
+  color: white;
+}
+#hold button div span {
+  transform: translateY(calc(var(--rise) * -100%));
+  opacity: calc(1 - var(--rise));
+}
+#hold button div span:last-child {
+  transform: translateY(calc((1 - var(--rise)) * 100%));
+  opacity: var(--rise);
+}
+@media (prefers-reduced-motion: reduce) {
+  #hold button {
+    transition: none;
+  }
+}

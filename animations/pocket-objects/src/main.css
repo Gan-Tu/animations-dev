@@ -633,7 +633,7 @@ main {
     display: none;
   }
 }
-@media (max-width: 1410px) {
+@media (max-width: 1800px) {
   .single #switcher {
     display: none;
   }
@@ -642,5 +642,33 @@ main {
   }
   .player-nav {
     padding-left: 0;
+  }
+}
+
+body:not(.single) #share {
+  display: none;
+}
+.share-result:not(:empty) {
+  position: fixed;
+  z-index: 501;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 90px;
+  max-width: 96vw;
+  padding: 10px 16px;
+  width: max-content;
+  font-size: 14px;
+  color: white;
+  background: #1d1d1ff0;
+  border-radius: 20px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+@media (max-width: 360px) {
+  .toolbar #progress {
+    width: 23vw;
+  }
+  .manual .toolbar {
+    gap: 4px;
   }
 }

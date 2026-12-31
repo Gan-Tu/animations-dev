@@ -1,0 +1,66 @@
+body.farm[data-scene='hours'] main {
+  background: linear-gradient(121deg, #edefef, #9c9d9e);
+  --ink: #111214;
+}
+#hours {
+  width: min(99vw, 145dvh, 1120px);
+  aspect-ratio: 672/180;
+  color: #101012;
+}
+#hours header {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 5.36%;
+  font-size: 3.23cqw;
+  font-weight: 645;
+  letter-spacing: -0.025em;
+}
+#hours p {
+  margin: 1.34cqw 5.36%;
+  font-size: 2.36cqw;
+  letter-spacing: -0.012em;
+  opacity: 0.78;
+}
+#hours svg {
+  position: absolute;
+  width: 100%;
+  top: 55%;
+  font-size: 14.7px;
+  letter-spacing: -0.38px;
+  fill: #262729;
+}
+#hours g text {
+  font-weight: 620;
+  font-size: 16.5px;
+}
+#hours .hours-track {
+  position: absolute;
+  inset: 55% 5.36% auto;
+  height: max(44px, 6cqw);
+  transform: translateY(-50%);
+  cursor: pointer;
+  touch-action: none;
+}
+#hours [role='slider'] {
+  position: absolute;
+  height: 100%;
+  width: max(38px, 6cqw);
+  transform: translateX(-50%);
+  border-radius: 100%;
+  cursor: ew-resize;
+}
+@media (max-width: 620px) {
+  #hours header {
+    font-size: 4.35cqw;
+  }
+  #hours p {
+    font-size: 3.45cqw;
+  }
+  #hours svg {
+    top: 85%;
+    font-size: 20px;
+  }
+  #hours .hours-track {
+    top: 85%;
+  }
+}

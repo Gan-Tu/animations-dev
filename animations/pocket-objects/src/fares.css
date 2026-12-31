@@ -1,0 +1,193 @@
+body.farm[data-scene='fares'] {
+  --ink: #171717;
+}
+#fares {
+  width: min(90vw, calc((100dvh - 185px) * 1.4), 1080px);
+  aspect-ratio: 800/558;
+}
+.full #fares {
+  width: min(83.333vw, 119.47dvh, 1400px);
+}
+.fare-card {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  border-radius: 2.9cqw;
+  box-shadow:
+    0 1px 3px #302e290c,
+    0 1.5cqw 3.2cqw -0.95cqw #302e2914;
+  letter-spacing: -0.04em;
+}
+.fare-card header,
+.fare-card footer {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 3cqw;
+}
+.fare-card header {
+  top: 0;
+  height: 9.7cqw;
+  font-size: 2.1cqw;
+  font-weight: 600;
+}
+.fare-card small {
+  display: block;
+  font-size: 1.6cqw;
+  color: #777;
+  letter-spacing: -0.025em;
+  font-weight: 410;
+  margin-top: 0.15cqw;
+}
+.fare-card header div:last-child {
+  text-align: right;
+}
+.fare-card header b {
+  font-size: 3.44cqw;
+  line-height: 1;
+  font-weight: 570;
+}
+.fare-card canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fare-card .fare-pick,
+.fare-filter {
+  position: absolute;
+  left: 10.5%;
+  width: 71.5%;
+  height: 47.31%;
+  top: 15.77%;
+  touch-action: none;
+}
+.fare-card .fare-pick {
+  cursor: crosshair;
+}
+.fare-filter {
+  top: 73.12%;
+  height: 11.11%;
+  cursor: pointer;
+}
+.fare-filter > * {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  cursor: grab;
+}
+.fare-filter button:active {
+  cursor: grabbing;
+}
+.fare-filter [role='slider'] {
+  cursor: ew-resize;
+  width: 2.25cqw;
+  transform: translateX(-50%);
+}
+.fare-card footer {
+  bottom: 0;
+  height: 8.65cqw;
+  border-top: 1px solid #eae9e7;
+  font-size: 1.7cqw;
+  font-weight: 520;
+}
+.fare-card footer > div:not(:last-child) {
+  position: relative;
+  padding-left: 5.6cqw;
+  width: 42%;
+}
+.fare-card footer > div:last-child {
+  width: 15.5%;
+}
+.fare-card footer small {
+  font-size: 1.5cqw;
+}
+.fare-card footer i {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ececeb;
+  border-radius: 1.23cqw;
+  width: 4.5cqw;
+  height: 4.5cqw;
+  color: #cb0018;
+  font-weight: 900;
+  font-style: normal;
+  font-size: 2.3cqw;
+}
+.fare-card .route-1 i {
+  font-size: 1cqw;
+  letter-spacing: -0.09em;
+  font-style: italic;
+  color: #154484;
+}
+.fare-card .route-2 i {
+  color: #113472;
+  font-size: 2.8cqw;
+}
+@media (max-width: 650px) {
+  #fares {
+    width: 94vw;
+  }
+  .fare-card {
+    border-radius: 4cqw;
+  }
+  .fare-card::before {
+    content: '';
+    position: absolute;
+    inset: -10cqw 0 -13cqw;
+    background: #fff;
+    z-index: -1;
+    border-radius: 4cqw;
+  }
+  .fare-card header {
+    top: -9.75cqw;
+    height: 15cqw;
+    font-size: 3.6cqw;
+  }
+  .fare-card header b {
+    font-size: 5cqw;
+  }
+  .fare-card small,
+  .fare-card footer small {
+    font-size: 2.57cqw;
+  }
+  .fare-card footer {
+    bottom: -12cqw;
+    height: 19cqw;
+    font-size: 2.82cqw;
+    align-items: flex-start;
+    padding-top: 3cqw;
+  }
+  .fare-card footer > div:not(:last-child) {
+    padding-left: 0;
+    width: 39%;
+  }
+  .fare-card footer > div:last-child {
+    width: 19%;
+  }
+  .fare-card footer i {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .fare-card header div:last-child {
+    max-width: 41%;
+  }
+  .fare-card header small {
+    line-height: 1.13;
+  }
+  .fare-card .fare-filter {
+    height: 44px;
+    transform: translateY(-20%);
+  }
+  .fare-card .fare-filter [role='slider'] {
+    width: 5.3cqw;
+  }
+}

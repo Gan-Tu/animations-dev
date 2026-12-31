@@ -1,0 +1,99 @@
+body.farm[data-scene='alarms'] {
+  --ink: #f9f9fc;
+  color-scheme: dark;
+}
+body.farm[data-scene='alarms'] :is(.player-nav, .toolbar) :is(a, button):hover {
+  background: #ffffff16;
+  color: white;
+}
+#alarms {
+  width: min(85vw, calc((100dvh - 203px) * 0.91), 570px);
+  aspect-ratio: 562/606;
+}
+.full #alarms {
+  width: min(85vw, 66.12dvh, 810px);
+}
+#alarms .alarm-ui > * {
+  position: absolute;
+}
+#alarms .alarm-top {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8.9%;
+  display: flex;
+  align-items: center;
+  gap: 2.8cqw;
+  color: #fafafa;
+  font-size: 4.22cqw;
+  font-weight: 480;
+  letter-spacing: -0.035em;
+}
+#alarms .alarm-top svg {
+  width: 5.7cqw;
+}
+#alarms .alarm-top button {
+  margin-left: auto;
+  width: 21.2%;
+  height: 100%;
+  background: #252528;
+  color: #939397;
+  font-size: 4.1cqw;
+  letter-spacing: -0.03em;
+  border-radius: 9cqw;
+  font-weight: 570;
+}
+#alarms .alarm-top button:disabled {
+  cursor: default;
+}
+#alarms .alarm-top button:not(:disabled) {
+  color: #ff9036;
+  background: #38271c;
+}
+#alarms .alarm-top button.saved {
+  color: #fff;
+  background: #252528;
+}
+#alarms .alarm-top button:active {
+  transform: scale(0.93);
+}
+#alarms .alarm-control {
+  left: 78.65%;
+  top: 21.65%;
+  width: 21.35%;
+  height: 56.1%;
+  border-radius: 5.7cqw;
+  cursor: ns-resize;
+}
+#alarms .alarm-shift {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 6%;
+  display: flex;
+  gap: 1.9cqw;
+  justify-content: center;
+  align-items: center;
+  font-size: 4.15cqw;
+  font-weight: 480;
+  letter-spacing: -0.026em;
+  color: #a6a6ab;
+}
+#alarms .alarm-shift svg {
+  width: 4.3cqw;
+  height: 4.3cqw;
+}
+#alarms .alarm-shift.changed {
+  color: #ff913a;
+}
+#alarms .alarm-shift button {
+  color: #aeaeb3;
+  min-width: 38px;
+  min-height: 40px;
+  border-radius: 50%;
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  body:not(.full) #alarms {
+    width: min(73vw, calc((100dvh - 130px) * 0.9));
+  }
+}

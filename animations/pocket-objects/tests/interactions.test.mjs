@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { alarmText } from '../src/alarms.js';
+import { dayNumber, monthDays } from '../src/months.js';
 import { flight, hold, paperDemo, spots, tasks } from '../src/paper-motion.js';
 import {
   crossing,
@@ -87,4 +89,14 @@ test('The match sparks before ignition, then smokes and gets replaced twice per 
   assert.equal(matchPose(false, 2).slide, 0);
   for (const t of [0, 0.8, 2, 4, 5.5])
     assert.equal(switchCue(true, t).on, switchCue(true, t + 6).on);
+});
+
+test('Alarm shifts and calendar ranges wrap across day and year boundaries', () => {
+  assert.equal(alarmText(-5), '11:55 PM');
+  assert.equal(alarmText(720), '12:00 PM');
+  assert.equal(alarmText(1440), '12:00 AM');
+  const january = 2027 * 12;
+  assert.equal(dayNumber(january, 3) - dayNumber(january - 1, 31) + 1, 4);
+  const february = january + 13;
+  assert.equal(monthDays(february).at(-1), dayNumber(february, 29));
 });

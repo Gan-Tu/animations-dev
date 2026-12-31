@@ -1,6 +1,13 @@
 import { shareMetadata } from '../share.mjs';
 
 const descriptions = {
+  'alarm-shift': 'Turn one wheel to move three morning alarms together in five-minute steps.',
+  'window-seat': 'Follow the sunset from Lisbon to New York and pick a seat as sunlight moves across the cabin.',
+  'month-wheel': 'Spin through the months, then drag across the calendar to select a range of dates.',
+  'circular-widgets': 'Explore nine animated dials, from a sweeping radar and a ticking clock to a flight tracker.',
+  'opening-hours': 'Drag either end of the opening hours slider and watch the time bubble stretch and snap back.',
+  'fare-grid': 'Explore sample round-trip fares from San Francisco to Tokyo by date and length of stay.',
+  'hold-to-delete': 'Hold the button to fill it with red or release early to watch the color snap back.',
   'tea-timer': 'Choose a tea, stir the water, then add a squeeze of lemon or a splash of milk.',
   'pill-organizer':
     'Tilt the case to roll the pills around. Tap a lid to empty or refill a compartment.',

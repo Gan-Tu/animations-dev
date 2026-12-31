@@ -1,0 +1,25 @@
+#widgets {
+  width: min(105vw, calc(100dvh - 154px), 1080px);
+  aspect-ratio: 1;
+}
+.full #widgets {
+  width: min(105vw, 100dvh, 1280px);
+}
+#widgets > div {
+  display: grid;
+  inset: 6.875% 5.78%;
+  width: 88.44%;
+  height: 86.25%;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  place-items: center;
+}
+#widgets button {
+  border-radius: 100%;
+  width: 80%;
+  aspect-ratio: 1;
+  cursor: grab;
+}
+#widgets button:active {
+  cursor: grabbing;
+}

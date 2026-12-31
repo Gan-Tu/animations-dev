@@ -1,0 +1,230 @@
+#cabin {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  overflow: hidden;
+  font-family: -apple-system, Inter, sans-serif;
+  letter-spacing: -0.38px;
+}
+#cabin .shell {
+  top: 50%;
+  left: 50%;
+  width: 424px;
+  height: 904px;
+  transform-origin: center;
+  box-shadow:
+    inset 0 0 0 2px #9d9b9b,
+    inset 0 0 0 3.5px #eeedeb,
+    1px 4px 8px #0002,
+    0 16px 30px #0002;
+}
+#cabin .screen {
+  color: #fbfbfb;
+  background: #0d0d0e;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 540;
+}
+#cabin .status {
+  color: #f7f7f7;
+}
+#cabin .atlantic {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 352px;
+  overflow: hidden;
+  mask-image: linear-gradient(black 64%, transparent);
+}
+.atlantic img,
+.atlantic div,
+.atlantic svg,
+.atlantic::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.atlantic img {
+  object-fit: cover;
+  filter: saturate(0.55) brightness(0.75);
+}
+.atlantic div {
+  width: 210%;
+  background: linear-gradient(
+    133deg,
+    transparent 32%,
+    #ffc28035 37%,
+    #ff96495c 41%,
+    #513f638c 45%,
+    #050516b2 48%,
+    #01020be8 54%
+  );
+}
+.atlantic::after {
+  content: '';
+  background: linear-gradient(#0d0d0ef0, transparent 51%, #08080900 58%, #0d0d0e 100%);
+}
+.atlantic svg {
+  fill: white;
+  text-anchor: middle;
+  font-weight: 570;
+  font-size: 13px;
+  text-shadow: 0 1px 4px black;
+}
+.atlantic .jet {
+  filter: drop-shadow(1px 2px 4px #000a);
+}
+#cabin input {
+  position: absolute;
+  inset: 149px 21px auto;
+  margin: 0;
+  width: 358px;
+  height: 109px;
+  appearance: none;
+  background: transparent;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: none;
+}
+#cabin .screen:has(input:focus-visible) .atlantic svg {
+  outline: 2px solid white;
+  outline-offset: -109px;
+}
+#cabin header,
+#cabin aside {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-shadow: 0 1px 5px #0008;
+}
+#cabin header :is(button, a) {
+  display: grid;
+  place-items: center;
+  background: #16161790;
+  border: 1px solid #ffffff15;
+  backdrop-filter: blur(8px);
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+}
+#cabin header svg {
+  width: 21px;
+  fill: none;
+  stroke: white;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#cabin small {
+  display: block;
+  color: #ffffffa1;
+  font-size: 14px;
+  font-weight: 440;
+  margin-top: 2px;
+}
+#cabin aside {
+  top: 305px;
+  text-align: left;
+  pointer-events: none;
+}
+#cabin aside > div + div {
+  text-align: right;
+}
+#cabin .cabin-map {
+  position: absolute;
+  inset: 350px 0 auto;
+  height: 450px;
+}
+.cabin-map canvas {
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(transparent, #000a 12%, black 20%, black 72%, transparent);
+}
+#cabin .cabin-map button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 43px;
+  height: 60px;
+  font-size: 21px;
+  font-weight: 400;
+  color: #d5d4d4;
+  border-radius: 8px;
+}
+#cabin .cabin-map button:disabled {
+  cursor: not-allowed;
+}
+@media (hover: hover) {
+  .cabin-map button:not(:disabled):hover {
+    background: #ffffff1b;
+  }
+}
+.seat-picker {
+  position: absolute;
+  top: 718px;
+  left: 65px;
+  display: flex;
+  align-items: center;
+  width: 270px;
+  padding: 3px;
+  height: 50px;
+  border-radius: 25px;
+  background: #151416a8;
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 0 0 1px #ffffff1f;
+}
+.seat-picker button {
+  position: relative;
+  flex: 1;
+  height: 44px;
+  font-size: 15px;
+  font-weight: 550;
+  border-radius: 50%;
+}
+.seat-picker button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.seat-picker button[aria-pressed='true'] {
+  color: black;
+}
+.seat-picker i {
+  position: absolute;
+  left: 5px;
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  border-radius: 50%;
+}
+.manual .seat-picker i {
+  transition: transform 0.29s var(--ease);
+}
+#cabin .choose {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 41px;
+  height: 54px;
+  background: white;
+  color: black;
+  border-radius: 30px;
+  font-size: 17px;
+  font-weight: 570;
+  letter-spacing: -0.37px;
+}
+.manual #cabin .choose {
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+#cabin .choose:disabled {
+  background: #282828;
+  color: #aeaeae;
+  cursor: default;
+}
+#cabin .choose:not(:disabled):active {
+  transform: scale(0.97);
+}

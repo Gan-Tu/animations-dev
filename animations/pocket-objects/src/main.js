@@ -14,6 +14,14 @@ import './weather.css';
 import './birds.css';
 import './wiper.css';
 import './pinball.css';
+import './instruments.css';
+import './alarms.css';
+import './cabin.css';
+import './months.css';
+import './widgets.css';
+import './hours.css';
+import './fares.css';
+import './hold.css';
 const get = (id) => document.getElementById(id);
 const picker = setupPicker(demos, (index) => navigate(index, false));
 const field = get('field');
@@ -27,7 +35,7 @@ demos.forEach(({ name, tab, field: id }) => {
   section.setAttribute('aria-label', name);
   // Multi-control scenes provide their own native buttons.
   const host = document.createElement(
-    ['calendar', 'faces', 'weather', 'wiper', 'pinball'].includes(id) ? 'div' : 'button',
+    ['solar', 'match', 'flock', 'dog', 'sushi', 'ufo', 'laundry', 'birds'].includes(id) ? 'button' : 'div',
   );
   host.className = 'field';
   host.id = id;
@@ -213,6 +221,7 @@ function opts(i) {
   return {
     reduced: reduced.matches,
     requestManual: startManual,
+    share: shareScene,
     hint(t) {
       if (label.textContent !== t) label.textContent = t;
     },
@@ -241,6 +250,13 @@ const factories = [
   async () => (await import('./birds.js')).createBirdLoader(get('birds'), opts(17)),
   async () => (await import('./wiper.js')).createWiper(get('wiper'), opts(18)),
   async () => (await import('./pinball.js')).createPinball(get('pinball'), opts(19)),
+  async () => (await import('./alarms.js')).createAlarms(get('alarms'), opts(20)),
+  async () => (await import('./cabin.js')).createCabin(get('cabin'), opts(21)),
+  async () => (await import('./months.js')).createMonths(get('months'), opts(22)),
+  async () => (await import('./widgets.js')).createWidgets(get('widgets'), opts(23)),
+  async () => (await import('./hours.js')).createHours(get('hours'), opts(24)),
+  async () => (await import('./fares.js')).createFares(get('fares'), opts(25)),
+  async () => (await import('./hold.js')).createHold(get('hold'), opts(26)),
 ];
 
 async function loadScene(i) {
@@ -267,7 +283,31 @@ async function loadScene(i) {
     pending[i] = false;
   }
 }
+// Keep local review links on the current server. Published aliases share
+// the canonical URL, including after the user switches scenes in place.
+async function shareScene() {
+  const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  const url = local
+    ? location.origin + '/' + demos[selected].slug
+    : document.querySelector('link[rel="canonical"]').href;
+  const status = document.querySelector('.share-result');
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: demos[selected].name, url });
+      return;
+    }
+    await navigator.clipboard.writeText(url);
+    status.textContent = 'Link copied';
+  } catch (error) {
+    if (error.name === 'AbortError') return;
+    status.textContent = url;
+  }
+  clearTimeout(shareTimer);
+  shareTimer = setTimeout(() => { status.textContent = ''; }, 3200);
+}
+let shareTimer;
 function init() {
+  get('share').onclick = shareScene;
   layout();
   get('try').onclick = () => {
     startManual();

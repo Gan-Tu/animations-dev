@@ -2,7 +2,7 @@
 
 [Live gallery](https://animations-dev-seven.vercel.app/) · [Demo links and controls](../README.md)
 
-The Next.js App Router serves the gallery and the original exercises. The gallery shows still previews of 27 demos. Next.js rewrites each scene URL to one of two standalone players built with esbuild. The seven motion studies share a player with a **Play all** sequence. The other 20 demos use a player with a seekable timeline. Each player loads in its own document when a visitor opens a scene.
+The Next.js App Router serves the gallery and the original exercises. The gallery shows still previews of 34 demos. Next.js rewrites each scene URL to one of two standalone players built with esbuild. The seven motion studies share a player with a **Play all** sequence. The other 27 demos use a player with a seekable timeline. Each player loads in its own document when a visitor opens a scene.
 
 ## Commands
 
@@ -26,7 +26,7 @@ Run these commands inside `animations/` with Node.js 22 or 24 and npm.
 
 ## Illustrated objects
 
-The [original player](pocket-objects/src/main.js) advances a seekable clock. It defaults to 12 seconds, with scene-specific durations in the catalog. Manual mode gives each scene its own state. The [source directory](pocket-objects/src/) holds the editable HTML, styles, JavaScript, shaders and artwork. The seven illustrated objects, calendar, weather dial, switches, pinball and six animated loaders share this player.
+The [original player](pocket-objects/src/main.js) advances a seekable clock. It defaults to 12 seconds, with scene-specific durations in the catalog. Manual mode gives each scene its own state. The [source directory](pocket-objects/src/) holds the editable HTML, styles, JavaScript, shaders and artwork. The illustrated objects, interactive controls, calendars, weather dial, switches, pinball and six animated loaders share this player.
 
 | Scene | Implementation |
 | --- | --- |
@@ -37,6 +37,12 @@ The [original player](pocket-objects/src/main.js) advances a seekable clock. It 
 | [Paper Toss](pocket-objects/src/paper.js) | A textured sheet folds into a ball around the pointer. A [timed arc](pocket-objects/src/paper-motion.js) carries it into a tapered wire basket. |
 | [Gull Island](pocket-objects/src/island.js) | A [shader](pocket-objects/src/island.glsl) floods the sandbar and shifts the light as the [tide clock](pocket-objects/src/tide.js) advances. |
 | [Cable Workout](pocket-objects/src/workout.js) | A [canvas machine](pocket-objects/src/workout-art.js) moves the selected plates and grip by the same distance. The [motion model](pocket-objects/src/workout-motion.js) counts returned pulls and tracks sets in memory. Use the arrow keys on the pin and Enter on the grip. |
+
+## Interactive controls
+
+[Alarm Shift](pocket-objects/src/alarms.js), [Window Seat](pocket-objects/src/cabin.js), [Month Wheel](pocket-objects/src/months.js), [Circular Widgets](pocket-objects/src/widgets.js), [Opening Hours](pocket-objects/src/hours.js), [Fare Grid](pocket-objects/src/fares.js) and [Hold to Delete](pocket-objects/src/hold.js) use the [shared interaction helper](pocket-objects/src/instruments.js). A gesture takes control at the visible frame. **Try it** and **Reset** start from each scene’s initial state. All seven run locally with simulated data.
+
+The player uses the Web Share API when available and falls back to copying the link. Localhost links stay local for review. Published pages use the canonical scene URL.
 
 ## Liquid Calendar
 
