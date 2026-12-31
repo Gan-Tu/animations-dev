@@ -39,6 +39,9 @@ const { metafile } = await build({
 });
 
 const packages = [
+  'react',
+  'react-dom',
+  'scheduler',
   'three',
   '@fontsource-variable/inter',
   '@fontsource/lobster',

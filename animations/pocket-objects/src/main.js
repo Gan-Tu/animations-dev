@@ -1,5 +1,5 @@
 import './main.css';
-import { demos } from '../catalog.mjs';
+import { demos, products } from '../catalog.mjs';
 import { updateHead } from '../metadata.mjs';
 import { setupPicker } from './picker.js';
 import './tea.css';
@@ -22,6 +22,7 @@ import './widgets.css';
 import './hours.css';
 import './fares.css';
 import './hold.css';
+import './products/products.css';
 const get = (id) => document.getElementById(id);
 const picker = setupPicker(demos, (index) => navigate(index, false));
 const field = get('field');
@@ -39,6 +40,10 @@ demos.forEach(({ name, tab, field: id }) => {
   );
   host.className = 'field';
   host.id = id;
+  if (products.some(product => product.field === id)) {
+    section.classList.add('product-page');
+    host.classList.add('product');
+  }
   if (host.tagName === 'BUTTON') host.setAttribute('aria-label', 'Take control of ' + name);
   section.prepend(host);
   field.before(section);
@@ -229,6 +234,12 @@ function opts(i) {
 }
 // Download only the scenes on screen. Reuse initialized scenes when switching
 // tabs so that a half-finished print or an open compartment stays in place.
+const productModules = {
+  wallet: () => import('./products/wallet.js'),
+  flight: () => import('./products/flight.js'),
+  parcel: () => import('./products/parcel.js'),
+  lock: () => import('./products/lock.js'),
+};
 const factories = [
   async () => (await import('./tea.js')).createTea(get('tea'), opts(0)),
   async () => (await import('./pills.js')).createPills(get('organizer'), opts(1)),
@@ -257,6 +268,10 @@ const factories = [
   async () => (await import('./hours.js')).createHours(get('hours'), opts(24)),
   async () => (await import('./fares.js')).createFares(get('fares'), opts(25)),
   async () => (await import('./hold.js')).createHold(get('hold'), opts(26)),
+  ...products.map(product => async () => {
+    const { default: create } = await productModules[product.field]();
+    return create(get(product.field), opts(demos.indexOf(product)));
+  }),
 ];
 
 async function loadScene(i) {

@@ -1,3 +1,10 @@
+export const products = [
+  { slug: 'pocket-wallet', name: 'Pocket Wallet', tab: 'Wallet', field: 'wallet', color: '#ece9e3', duration: 10 },
+  { slug: 'flight-desk', name: 'Flight Desk', tab: 'Flight', field: 'flight', color: '#dde8ee', duration: 12 },
+  { slug: 'parcel-track', name: 'Parcel Track', tab: 'Parcel', field: 'parcel', color: '#e3ebdb', duration: 12 },
+  { slug: 'cycle-lock', name: 'Cycle Lock', tab: 'Lock', field: 'lock', color: '#e6e9ed', duration: 10 },
+]
+
 // The first six phone scenes have desktop pairs. Workout is a single phone.
 // Entries with a field open on a full canvas in their own color scheme.
 export const demos = [
@@ -34,6 +41,7 @@ export const demos = [
   { slug: 'opening-hours', name: 'Opening Hours', tab: 'Hours', field: 'hours', color: '#c7c9ca', duration: 10.83 },
   { slug: 'fare-grid', name: 'Fare Grid', tab: 'Fares', field: 'fares', color: '#f0efec', duration: 18.28 },
   { slug: 'hold-to-delete', name: 'Hold to Delete', tab: 'Hold', field: 'hold', color: '#fafafa', duration: 5.4 },
+  ...products,
 ]
 
 // These full-screen studies share a continuous motion player and an optional reel.
@@ -59,6 +67,7 @@ export const galleryRows = [
   ['compact', [solar, match, faces, weather]],
   ['scene', [hours, fares, hold]],
   ['compact', [wiper, pinball, passes, books]],
+  ['compact', products],
   ['scene', [network, path, float]],
   ['scene', [boxes, assembly, birds]],
   ['scene', [sushi, ufo, laundry]],

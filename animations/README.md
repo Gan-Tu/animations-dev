@@ -2,7 +2,7 @@
 
 [Live gallery](https://animations-dev-seven.vercel.app/) · [Demo links and controls](../README.md)
 
-The Next.js App Router serves the gallery and the original exercises. The gallery shows still previews of 34 demos. Next.js rewrites each scene URL to one of two standalone players built with esbuild. The seven motion studies share a player with a **Play all** sequence. The other 27 demos use a player with a seekable timeline. Each player loads in its own document when a visitor opens a scene.
+The Next.js App Router serves the gallery and the original exercises. The gallery shows still previews of 38 demos. Next.js rewrites each scene URL to one of two standalone players built with esbuild. The seven motion studies share a player with a **Play all** sequence. The other 31 demos use a player with a seekable timeline. Each player loads in its own document when a visitor opens a scene.
 
 ## Commands
 
@@ -23,6 +23,10 @@ Run these commands inside `animations/` with Node.js 22 or 24 and npm.
 - [Catalog](pocket-objects/catalog.mjs) supplies the names and slugs for the homepage, [route configuration](next.config.mjs) and players. The `studies` order sets the number keys. The first six entries in `demos` form three desktop pairs. The homepage arranges previews independently of these controls.
 - [Bundler](pocket-objects/build.mjs) writes both players, the standalone sheep loader, content-hashed assets and dependency licenses to `public/pocket-objects/`. Git ignores these generated files. The gallery thumbnails in [public/previews](public/previews/) are checked in as `<slug>.jpg`.
 - [Share metadata](share.mjs) uses `https://animation.gan.dev` and a 1200 × 630 JPEG in [public/share](public/share/) for each page. The bundler gives each scene its own HTML file so link previews work without JavaScript. Add the scene description in [metadata.mjs](pocket-objects/metadata.mjs) and save the image as `<slug>.jpg`. Full and paired views use the preview for the primary URL.
+
+## Product interactions
+
+The four [product scenes](pocket-objects/src/products/) combine a [React control layer](pocket-objects/src/products/stage.jsx) with Canvas 2D illustrations. Each scene defines its timeline, manual state, controls and drawing routine. Native buttons and range inputs use the same coordinates as the illustration. The player loads each scene on demand. The [motion guide](../docs/motion-guide.md) covers the interaction principles and a reusable design brief.
 
 ## Illustrated objects
 

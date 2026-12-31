@@ -1,6 +1,10 @@
 import { shareMetadata } from '../share.mjs';
 
 const descriptions = {
+  'pocket-wallet': 'Choose a card from a stitched wallet and try a contactless payment at a fictional café.',
+  'flight-desk': 'Pick a flight, book a sample trip and watch the itinerary turn into a boarding pass.',
+  'parcel-track': 'Follow a little delivery van around a neighborhood from the depot to your doorstep.',
+  'cycle-lock': 'Turn three mechanical wheels to line up the combination and release the bicycle lock.',
   'alarm-shift': 'Turn one wheel to move three morning alarms together in five-minute steps.',
   'window-seat': 'Follow the sunset from Lisbon to New York and pick a seat as sunlight moves across the cabin.',
   'month-wheel': 'Spin through the months, then drag across the calendar to select a range of dates.',

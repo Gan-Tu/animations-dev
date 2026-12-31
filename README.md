@@ -1,8 +1,19 @@
 # Animations
 
-[Open the gallery](https://animation.gan.dev/) to explore 34 interactive demos and eight CSS exercises. Play pinball, try the illustrated objects, calendar, weather dial and switches, watch seven motion studies and take control of six animated loaders.
+[Open the gallery](https://animation.gan.dev/) to explore 38 interactive demos and eight CSS exercises. Play pinball, try the illustrated objects, calendar, weather dial and switches, watch seven motion studies and take control of six animated loaders.
 
 [![Animation gallery with a teacup, a pill organizer, an instant camera, a claw machine and the motion studies](docs/gallery.jpg)](https://animations-dev-seven.vercel.app/)
+
+## Product interactions
+
+The [motion guide](docs/motion-guide.md) explains how to adapt these ideas to a different product. Choose **Try it** to explore any example. The payments, flights, delivery and lock are simulated.
+
+| Demo | Try this |
+| --- | --- |
+| [Pocket Wallet](https://animation.gan.dev/pocket-wallet) | Tap a card to lift it, then pay for a coffee and watch the receipt slide out. |
+| [Flight Desk](https://animation.gan.dev/flight-desk) | Pick a destination. Book the flight to fold the fares into a boarding pass. |
+| [Parcel Track](https://animation.gan.dev/parcel-track) | Scrub the route or choose a delivery stage to move the van through the neighborhood. |
+| [Cycle Lock](https://animation.gan.dev/cycle-lock) | Roll each wheel vertically or use the arrow keys to enter **241**. |
 
 ## Illustrated objects
 
