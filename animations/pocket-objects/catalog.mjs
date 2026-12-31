@@ -21,6 +21,8 @@ export const demos = [
   { slug: 'runaway-sushi', name: 'Runaway Sushi', tab: 'Sushi', field: 'sushi', color: '#f8e9df' },
   { slug: 'beam-me-up', name: 'Beam Me Up', tab: 'UFO', field: 'ufo', color: '#141930' },
   { slug: 'spin-cycle', name: 'Spin Cycle', tab: 'Wash', field: 'laundry', color: '#e0eef5' },
+  { slug: 'calendar', name: 'Liquid Calendar', tab: 'Dates', field: 'calendar', color: '#f9f9f9' },
+  { slug: 'playful-switches', name: 'Playful Switches', tab: 'Faces', field: 'faces', color: '#ddded9' },
 ]
 
 // These full-screen studies share a continuous motion player and an optional reel.
@@ -36,12 +38,12 @@ export const studies = [
 
 // Share the homepage order with both mobile pickers. Desktop keyboard shortcuts
 // and the two-device pairing still follow the order of their own player.
-const [tea, pills, camera, claw, paper, island, workout, solar, match, sheep, dog, sushi, ufo, laundry] = demos
+const [tea, pills, camera, claw, paper, island, workout, solar, match, sheep, dog, sushi, ufo, laundry, calendar, faces] = demos
 const [passes, path, books, float, boxes, assembly, network] = studies
 export const galleryRows = [
   ['phone', [tea, pills, camera, claw]],
-  ['scene', [paper, island, workout]],
-  ['switch', [solar, match]],
+  ['phone', [paper, island, workout, calendar]],
+  ['scene', [solar, match, faces]],
   ['scene', [passes, books, network]],
   ['compact', [path, float, boxes, assembly]],
   ['scene', [sushi, ufo, laundry]],

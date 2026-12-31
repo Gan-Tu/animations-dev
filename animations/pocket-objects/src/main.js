@@ -8,6 +8,8 @@ import './claw.css';
 import './camera.css';
 import './shore.css';
 import './workout.css';
+import './calendar.css';
+import './faces.css';
 const get = (id) => document.getElementById(id);
 const picker = setupPicker(demos, (index) => navigate(index, false));
 const field = get('field');
@@ -19,9 +21,12 @@ demos.forEach(({ name, tab, field: id }) => {
   if (!id) return;
   const section = field.content.firstElementChild.cloneNode(true);
   section.setAttribute('aria-label', name);
-  const host = section.querySelector('button');
+  // Multi-control scenes provide their own native buttons.
+  const host = document.createElement(['calendar', 'faces'].includes(id) ? 'div' : 'button');
+  host.className = 'field';
   host.id = id;
-  host.setAttribute('aria-label', 'Take control of ' + name);
+  if (host.tagName === 'BUTTON') host.setAttribute('aria-label', 'Take control of ' + name);
+  section.prepend(host);
   field.before(section);
 });
 const devices = [...document.querySelectorAll('.device')];
@@ -222,6 +227,8 @@ const factories = [
   async () => (await import('./sushi.js')).createSushi(get('sushi'), opts(11)),
   async () => (await import('./ufo.js')).createUfo(get('ufo'), opts(12)),
   async () => (await import('./laundry.js')).createLaundry(get('laundry'), opts(13)),
+  async () => (await import('./calendar.js')).createCalendar(get('calendar'), opts(14)),
+  async () => (await import('./faces.js')).createFaces(get('faces'), opts(15)),
 ];
 
 async function loadScene(i) {
@@ -239,7 +246,7 @@ async function loadScene(i) {
     const message = document.createElement('p');
     message.className = 'compatibility';
     message.textContent =
-      i === 0 || i === 4 || i === 5 || (demos[i].field && demos[i].field !== 'ufo')
+      i === 0 || i === 4 || i === 5 || ['solar', 'match', 'flock', 'dog', 'sushi', 'laundry'].includes(demos[i].field)
         ? 'This scene needs WebGL 2. Check hardware acceleration and reload the page.'
         : 'The scene could not load. Check your connection and reload the page.';
     device.querySelector('.scene, .field').replaceChildren(message);

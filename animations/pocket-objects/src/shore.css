@@ -106,7 +106,7 @@ body:is([data-scene='solar'], [data-scene='match']) .toolbar {
   padding-inline: 6px;
   box-shadow: 0 0 18px 4px color-mix(in srgb, var(--paper) 65%, transparent);
 }
-@media (min-width: 1181px) and (max-width: 1330px) {
+@media (min-width: 1321px) and (max-width: 1480px) {
   .player-nav #switcher button {
     padding-inline: 11px;
   }

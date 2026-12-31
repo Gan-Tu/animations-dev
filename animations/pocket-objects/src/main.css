@@ -631,7 +631,7 @@ main {
     display: none;
   }
 }
-@media (max-width: 1180px) {
+@media (max-width: 1320px) {
   .single #switcher {
     display: none;
   }

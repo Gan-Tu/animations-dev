@@ -1,0 +1,149 @@
+body.farm[data-scene='calendar'] {
+  --ink: #19161c;
+}
+#calendar {
+  container-type: inline-size;
+  cursor: default;
+  aspect-ratio: 4 / 3;
+  font-family: Inter, system-ui, sans-serif;
+}
+#calendar .month {
+  pointer-events: auto;
+  user-select: none;
+  background: #fdfdfd;
+  inset: 5.9259% 3.3333%;
+  width: auto;
+  height: auto;
+  box-shadow: inset 0 0 0 1.11cqw #ebebeb;
+  border-radius: 4cqw;
+}
+#calendar .month-head {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  left: 5.357%;
+  right: 4.167%;
+  top: 4.622%;
+  height: 8.8235%;
+  gap: 2.56cqw;
+  font-size: 2.42cqw;
+  letter-spacing: -0.01em;
+}
+#calendar h2 {
+  margin: 0 auto 0 0;
+  font-size: 3.15cqw;
+  font-weight: 590;
+  letter-spacing: -0.026em;
+}
+#calendar output {
+  font-weight: 420;
+  color: #666469;
+  white-space: nowrap;
+}
+#calendar .month-head button {
+  color: #19161c;
+  background: #ebebeb;
+  height: 100%;
+  width: 10.97cqw;
+  border-radius: 20cqw;
+  font-size: inherit;
+  font-weight: 520;
+  letter-spacing: -0.015em;
+  transition:
+    transform 0.16s ease,
+    background 0.16s ease;
+}
+#calendar .month-head button:hover {
+  background: #e3e3e3;
+}
+#calendar .month-head button:active,
+#calendar .month-head button.demo-clear {
+  transform: scale(0.92);
+}
+#calendar .weekdays,
+#calendar .dates {
+  position: absolute;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  left: 3.125%;
+  right: 3.125%;
+}
+#calendar .weekdays {
+  top: 14.7%;
+  height: 5.67%;
+  font-size: 2.12cqw;
+  letter-spacing: -0.012em;
+  font-weight: 420;
+  color: #666469;
+}
+#calendar .dates {
+  top: 20.378%;
+  height: 75.63%;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  isolation: isolate;
+  touch-action: none;
+}
+#calendar .dates canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  z-index: -1;
+}
+#calendar .dates button,
+#calendar span {
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+#calendar .dates button,
+#calendar .dates span {
+  font-size: 3.04cqw;
+  font-weight: 410;
+  letter-spacing: -0.02em;
+  border-radius: 2.75cqw;
+}
+#calendar .dates span {
+  color: #c2c2c4;
+}
+#calendar .dates button:focus-visible {
+  outline-offset: -0.45cqw;
+}
+#calendar .demo-pointer {
+  position: absolute;
+  width: 2.5cqw;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 0.22cqw 0.3cqw #0005);
+  transform: translate(-0.2cqw, -0.15cqw);
+}
+#calendar .demo-pointer[hidden] {
+  display: none;
+}
+@media (max-width: 540px) and (orientation: portrait) {
+  .farm[data-scene='calendar'] .stage .device.pasture,
+  #calendar {
+    aspect-ratio: 1.09;
+  }
+  #calendar .month-head {
+    font-size: 3.15cqw;
+    gap: 2.7cqw;
+  }
+  #calendar h2 {
+    font-size: 4.3cqw;
+  }
+  #calendar .month-head button {
+    width: 14cqw;
+    height: 125%;
+  }
+  #calendar .weekdays {
+    font-size: 2.8cqw;
+  }
+  #calendar .dates button,
+  #calendar .dates span {
+    font-size: 4.1cqw;
+  }
+  #calendar .demo-pointer {
+    width: 3.4cqw;
+  }
+}

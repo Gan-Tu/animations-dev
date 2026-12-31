@@ -1,6 +1,6 @@
 # Animations
 
-[Open the gallery](https://animation.gan.dev/) to explore 21 interactive animations and eight CSS exercises. Try seven illustrated phone scenes and two switches, watch seven motion studies and take control of five animated loaders.
+[Open the gallery](https://animation.gan.dev/) to explore 23 interactive demos and eight CSS exercises. Try the illustrated objects, calendar and switches, watch seven motion studies and take control of five animated loaders.
 
 [![Animation gallery with a teacup, a pill organizer, an instant camera, a claw machine and the motion studies](docs/gallery.jpg)](https://animations-dev-seven.vercel.app/)
 
@@ -22,14 +22,19 @@ On a larger screen, use **Show pair** for [Tea & Pills](https://animations-dev-s
 
 The camera uses illustrated landscapes and requires no camera permissions. The timers, pill counts, tasks and tide times are simulated. Tea Timer, Paper Toss and Gull Island need WebGL 2.
 
+## Liquid Calendar
+
+In [March 2027](https://animation.gan.dev/calendar), tap a date to select it. Drag from an unselected day to add dates, or from a selected day to erase them. Neighbors melt together along shared edges. **Clear** dissolves the entire selection. Use arrow keys to move and Space or Enter to toggle a date.
+
 ## Animated switches
 
-Tap, swipe or use the arrow keys with a switch focused. Both switches use WebGL 2 and support **Full view**.
+All three demos support **Full view**. Solar Switch and Matchstick use WebGL 2 and respond to taps, swipes and arrow keys.
 
 | Open a demo | Try this |
 | --- | --- |
 | [Solar Switch](https://animations-dev-seven.vercel.app/solar-switch) | Collapse the sun into a black hole, then bring it back in a swirl of sparks. |
 | [Matchstick](https://animations-dev-seven.vercel.app/matchstick) | Strike the match to the right. Tap again to blow it out and watch the smoke curl away. |
+| [Playful Switches](https://animation.gan.dev/playful-switches) | Tap the sleepy face to tuck it in. Hold **Delete** on the second control for two seconds. Release early to see its relief, or choose **Undo** to bring it back. |
 
 ## Motion studies
 
@@ -93,6 +98,8 @@ npm run dev
 Visit [localhost:3000](http://localhost:3000). See the [development guide](animations/README.md) for the source layout, tests and production build.
 
 ## Credits
+
+[David Gatea’s calendar](https://x.com/gatea_david/status/2138325157488001474) inspired Liquid Calendar. Playful Switches draws on [@nicorvn’s sleepy dark mode](https://x.com/nicorvn/status/2138287060125393300) and [Delete button](https://x.com/nicorvn/status/2138319523514315226).
 
 Cable Workout is inspired by the weight machine in [Rehan Ahmed’s workout demo](https://x.com/rehanxahmed/status/2138173084058464466).
 

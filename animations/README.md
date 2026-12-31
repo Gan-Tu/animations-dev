@@ -2,7 +2,7 @@
 
 [Live gallery](https://animations-dev-seven.vercel.app/) · [Demo links and controls](../README.md)
 
-The Next.js App Router serves the gallery and the original exercises. The gallery shows still previews of 21 animations. Next.js rewrites each scene URL to one of two standalone players built with esbuild. The seven motion studies share a player with a **Play all** sequence. The other 14 demos use a player with a seekable timeline. Each player loads in its own document when a visitor opens a scene.
+The Next.js App Router serves the gallery and the original exercises. The gallery shows still previews of 23 demos. Next.js rewrites each scene URL to one of two standalone players built with esbuild. The seven motion studies share a player with a **Play all** sequence. The other 16 demos use a player with a seekable timeline. Each player loads in its own document when a visitor opens a scene.
 
 ## Commands
 
@@ -26,7 +26,7 @@ Run these commands inside `animations/` with Node.js 22 or 24 and npm.
 
 ## Illustrated objects
 
-The [original player](pocket-objects/src/main.js) advances a seekable 12-second clock. Manual mode gives each scene its own state. The [source directory](pocket-objects/src/) holds the editable HTML, styles, JavaScript, shaders and artwork. The seven illustrated objects, two switches and five animated loaders share this player.
+The [original player](pocket-objects/src/main.js) advances a seekable 12-second clock. Manual mode gives each scene its own state. The [source directory](pocket-objects/src/) holds the editable HTML, styles, JavaScript, shaders and artwork. The seven illustrated objects, calendar, switches and five animated loaders share this player.
 
 | Scene | Implementation |
 | --- | --- |
@@ -38,7 +38,13 @@ The [original player](pocket-objects/src/main.js) advances a seekable 12-second 
 | [Gull Island](pocket-objects/src/island.js) | A [shader](pocket-objects/src/island.glsl) floods the sandbar and shifts the light as the [tide clock](pocket-objects/src/tide.js) advances. |
 | [Cable Workout](pocket-objects/src/workout.js) | A [canvas machine](pocket-objects/src/workout-art.js) moves the selected plates and grip by the same distance. The [motion model](pocket-objects/src/workout-motion.js) counts returned pulls and tracks sets in memory. Use the arrow keys on the pin and Enter on the grip. |
 
+## Liquid Calendar
+
+[Liquid Calendar](pocket-objects/src/calendar.js) overlays 31 native buttons on a canvas. The [motion model](pocket-objects/src/calendar-motion.js) handles date selection and the March 2027 demo. The [contour renderer](pocket-objects/src/calendar-shape.js) traces a shared boundary around neighboring dates as they grow and shrink.
+
 ## Animated switches
+
+[Playful Switches](pocket-objects/src/faces.js) pairs two independent controls with a shared [timeline](pocket-objects/src/faces-motion.js) and [canvas illustrations](pocket-objects/src/faces-art.js). Delete and Undo affect only the animation.
 
 [Solar Switch](pocket-objects/src/solar.glsl) and [Matchstick](pocket-objects/src/match.glsl) combine procedural shaders with a canvas particle layer. The [switch controller](pocket-objects/src/switch.js) and [motion functions](pocket-objects/src/switch-motion.js) drive both timeline scrubbing and manual input. Open `/solar-switch?full` or `/matchstick?full` to hide the controls.
 
