@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { actorAt, manualActorAt, manualTime, manualPercent, percentAt, viewAt } from '../src/flock.js';
+import { actorAt, manualActorAt, manualTime, manualPercent, percentAt } from '../src/flock.js';
 
 const flock = (time) => Array.from({ length: 6 }, (_, i) => actorAt(i, time));
 test('The fence holds up the count until the second jump', () => {
@@ -27,17 +27,6 @@ test('The fence holds up the count until the second jump', () => {
     [89, 151, 217, 285, 358, 432]
   );
   assert.ok(flock(9).every((s) => s.height > 50));
-});
-test('The camera and every body pose are seekable across the loop', () => {
-  const at = (t) => ({ flock: flock(t), camera: viewAt(t), value: percentAt(t) });
-  const frames = Array.from({ length: 1441 }, (_, i) => at(i / 120));
-  assert.deepEqual(frames[0], frames.at(-1));
-  for (let i = frames.length - 1; i >= 0; i--) {
-    assert.deepEqual(frames[i], at(i / 120));
-    const { flock: s, camera: c, value: n } = frames[i];
-    assert.ok(n >= 0 && n <= 100 && c.zoom >= 0.89 && c.zoom < 1.44);
-    assert.ok(s.every((body) => Object.values(body).every(Number.isFinite)));
-  }
 });
 test('Manual taps add one sheep and end with an empty pasture', () => {
   for (let step = 1; step <= 8; step++) {

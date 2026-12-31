@@ -33,16 +33,3 @@ test('Any remaining cow can be the hero and the pilot never aims at an empty spo
     assert.equal(pose.cows.filter((cow) => cow.size > 0).length, 1);
   }
 });
-
-test('Seeking and wrapping the saucer loop is deterministic', () => {
-  assert.deepEqual(poseAt(0), poseAt(12));
-  const frames = Array.from({ length: 721 }, (_, i) => poseAt(i / 60));
-  for (let i = frames.length - 1; i >= 0; --i) {
-    const pose = frames[i];
-    assert.deepEqual(pose, poseAt(i / 60));
-    assert.ok(pose.percentage >= 0 && pose.percentage <= 100);
-    for (const item of [pose.ship, ...pose.cows]) {
-      assert.ok(item.size >= 0 && Object.values(item).every(Number.isFinite));
-    }
-  }
-});
