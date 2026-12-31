@@ -1,6 +1,6 @@
 # Animations
 
-[Open the gallery](https://animation.gan.dev/) to explore 23 interactive demos and eight CSS exercises. Try the illustrated objects, calendar and switches, watch seven motion studies and take control of five animated loaders.
+[Open the gallery](https://animation.gan.dev/) to explore 25 interactive demos and eight CSS exercises. Try the illustrated objects, calendar, weather dial and switches, watch seven motion studies and take control of six animated loaders.
 
 [![Animation gallery with a teacup, a pill organizer, an instant camera, a claw machine and the motion studies](docs/gallery.jpg)](https://animations-dev-seven.vercel.app/)
 
@@ -25,6 +25,10 @@ The camera uses illustrated landscapes and requires no camera permissions. The t
 ## Liquid Calendar
 
 In [March 2027](https://animation.gan.dev/calendar), tap a date to select it. Drag from an unselected day to add dates, or from a selected day to erase them. Neighbors melt together along shared edges. **Clear** dissolves the entire selection. Use arrow keys to move and Space or Enter to toggle a date.
+
+## Weather Dial
+
+Drag the [Weather Dial](https://animation.gan.dev/weather-dial) up or down, scroll, or tap a reading to bring it to the needle. The five forecasts are sample data. Use the arrow keys to move one stop at a time.
 
 ## Animated switches
 
@@ -58,17 +62,18 @@ All seven studies are silent. Only Swinging Passes needs WebGL 2.
 
 | Open a demo | Try this |
 | --- | --- |
+| [Birds on a Wire](https://animation.gan.dev/birds-on-a-wire) | Tap to call each bird. At 99%, tap to make room for the orange bird. Tap again to send everyone flying. |
 | [Runaway Sushi](https://animations-dev-seven.vercel.app/runaway-sushi) | The last piece of nigiri has legs. Aim a little ahead of it and tap, or drag the chopsticks and release. |
 | [Beam Me Up](https://animations-dev-seven.vercel.app/beam-me-up) | Drag the saucer over a cow and release. Pick up the herd in any order and watch the last cow fight back. |
 | [Spin Cycle](https://animations-dev-seven.vercel.app/spin-cycle) | Turn the drum or tap three times. At 99%, peel the runaway sock off the screen. |
 | [Good Boy](https://animations-dev-seven.vercel.app/good-boy) | Drag the stick until it’s level to fit it through the door. Tap the dog to make him sit, then tap again to give him a treat. |
 | [Counting Sheep](https://animations-dev-seven.vercel.app/counting-sheep) | Tap to add sheep. Help the last one over the fence at 99%, then scatter the flock. |
 
-Choose **Full view** to hide the controls. The loading percentages are simulated.
+Choose **Full view** to hide the controls, as in [Birds on a Wire](https://animation.gan.dev/birds-on-a-wire?full). The loading percentages are simulated.
 
 [Runaway Sushi](https://animations-dev-seven.vercel.app/runaway-sushi?full) · [Beam Me Up](https://animations-dev-seven.vercel.app/beam-me-up?full) · [Spin Cycle](https://animations-dev-seven.vercel.app/spin-cycle?full) · [Good Boy](https://animations-dev-seven.vercel.app/good-boy?full) · [Counting Sheep](https://animations-dev-seven.vercel.app/pocket-objects/sheep.html)
 
-The loaders, illustrated objects and switches share a player. **Space** pauses or plays the demo when a button is not focused. **R** restarts it or resets the active scene. Reduced motion starts playback paused. Counting Sheep, Good Boy, Runaway Sushi and Spin Cycle need WebGL 2.
+The loaders, illustrated objects and switches share a player. **Space** pauses or plays the demo when a button is not focused. **R** restarts it or resets the active scene. Reduced motion starts playback paused. Birds on a Wire, Counting Sheep, Good Boy, Runaway Sushi and Spin Cycle need WebGL 2.
 
 ## Exercises
 
@@ -98,6 +103,8 @@ npm run dev
 Visit [localhost:3000](http://localhost:3000). See the [development guide](animations/README.md) for the source layout, tests and production build.
 
 ## Credits
+
+Birds on a Wire takes inspiration from [Ziang’s loading animation](https://x.com/angzi0520/status/2138318136650985974). Weather Dial is based on [@uiux_hamad’s weather widget](https://x.com/uiux_hamad/status/2138219109267681578).
 
 [David Gatea’s calendar](https://x.com/gatea_david/status/2138325157488001474) inspired Liquid Calendar. Playful Switches draws on [@nicorvn’s sleepy dark mode](https://x.com/nicorvn/status/2138287060125393300) and [Delete button](https://x.com/nicorvn/status/2138319523514315226).
 

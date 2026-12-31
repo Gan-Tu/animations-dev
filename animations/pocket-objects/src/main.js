@@ -10,6 +10,8 @@ import './shore.css';
 import './workout.css';
 import './calendar.css';
 import './faces.css';
+import './weather.css';
+import './birds.css';
 const get = (id) => document.getElementById(id);
 const picker = setupPicker(demos, (index) => navigate(index, false));
 const field = get('field');
@@ -22,7 +24,7 @@ demos.forEach(({ name, tab, field: id }) => {
   const section = field.content.firstElementChild.cloneNode(true);
   section.setAttribute('aria-label', name);
   // Multi-control scenes provide their own native buttons.
-  const host = document.createElement(['calendar', 'faces'].includes(id) ? 'div' : 'button');
+  const host = document.createElement(['calendar', 'faces', 'weather'].includes(id) ? 'div' : 'button');
   host.className = 'field';
   host.id = id;
   if (host.tagName === 'BUTTON') host.setAttribute('aria-label', 'Take control of ' + name);
@@ -88,6 +90,8 @@ function layout() {
   const padding = parseFloat(insets.paddingBottom) + parseFloat(insets.paddingTop);
   const narrow = w < 620 || (w < 760 && h > w * 1.22);
   const demo = demos[selected];
+  progress.max = demo.duration ?? 12;
+  position = Math.min(position, Number(progress.max));
   const isField = !!demo.field;
   single = !paired || narrow || isField;
   picker.value = demo.slug;
@@ -150,14 +154,14 @@ function draw(delta) {
       if (!devices[i].inert) s.render(position);
     });
     progress.value = position;
-    progress.style.setProperty('--fill', ((position / 12) * 100).toFixed(2) + '%');
+    progress.style.setProperty('--fill', ((position / progress.max) * 100).toFixed(2) + '%');
   }
 }
 function tick(now) {
   frame = 0;
   const dt = Math.min(0.05, Math.max(0, (now - (last || now)) * 0.001));
   last = now;
-  if (playing) position = (position + dt) % 12;
+  if (playing) position = (position + dt) % progress.max;
   draw(dt);
   schedule();
 }
@@ -229,6 +233,8 @@ const factories = [
   async () => (await import('./laundry.js')).createLaundry(get('laundry'), opts(13)),
   async () => (await import('./calendar.js')).createCalendar(get('calendar'), opts(14)),
   async () => (await import('./faces.js')).createFaces(get('faces'), opts(15)),
+  async () => (await import('./weather.js')).createWeather(get('weather'), opts(16)),
+  async () => (await import('./birds.js')).createBirdLoader(get('birds'), opts(17)),
 ];
 
 async function loadScene(i) {
@@ -246,7 +252,7 @@ async function loadScene(i) {
     const message = document.createElement('p');
     message.className = 'compatibility';
     message.textContent =
-      i === 0 || i === 4 || i === 5 || ['solar', 'match', 'flock', 'dog', 'sushi', 'laundry'].includes(demos[i].field)
+      i === 0 || i === 4 || i === 5 || ['solar', 'match', 'flock', 'dog', 'sushi', 'laundry', 'birds'].includes(demos[i].field)
         ? 'This scene needs WebGL 2. Check hardware acceleration and reload the page.'
         : 'The scene could not load. Check your connection and reload the page.';
     device.querySelector('.scene, .field').replaceChildren(message);
@@ -282,7 +288,7 @@ function init() {
       ['Left', 'Right'].includes(e.key.slice(5))
     ) {
       e.preventDefault();
-      position = Math.max(0, Math.min(12, position + (e.key === 'ArrowLeft' ? -0.1 : 0.1)));
+      position = Math.max(0, Math.min(progress.max, position + (e.key === 'ArrowLeft' ? -0.1 : 0.1)));
       setPlaying(false);
     }
   });

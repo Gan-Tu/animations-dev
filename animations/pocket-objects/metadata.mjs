@@ -11,6 +11,8 @@ const descriptions = {
   workout: 'Set the blue pin, pull the rope to lift the stack and swap attachments between sets.',
   calendar: 'Pick days off in March and watch neighboring dates melt together. Drag across dates to add or remove them.',
   'playful-switches': 'Tuck a sleepy switch under its blanket, or hold Delete and watch a second face try to escape.',
+  'weather-dial': 'Spin the dial to explore five forecasts as cities fade and temperatures roll into view.',
+  'birds-on-a-wire': 'Six fluffy birds fill the wire. Can they make room for one last orange bird at 99%?',
   'solar-switch': 'Collapse the sun into a black hole and bring it back in a swirl of sparks.',
   matchstick: 'Strike the match, watch the flame flicker and tap again to blow it out.',
   'counting-sheep': 'Help the last sheep over the fence, then scatter the flock.',

@@ -1,0 +1,39 @@
+body.farm[data-scene='birds'] {
+  --ink: #213447;
+  --muted: #394d67;
+}
+body.farm[data-scene='birds'] .stage .device.pasture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+#birds {
+  height: 100%;
+  aspect-ratio: auto;
+  background:
+    radial-gradient(ellipse 47% 100% at 0 0, #ffe6e5aa, #eddef466 28%, transparent 94%),
+    linear-gradient(#91bff3 0%, #adcefa 40%, #dce7f3 100%);
+}
+#birds .bird-progress {
+  position: absolute;
+  top: calc(54.3% + var(--baseline));
+  bottom: auto;
+  left: 50%;
+  width: calc(var(--perch) * 2);
+  height: auto;
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: space-between;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: var(--type);
+  font-weight: 615;
+  letter-spacing: -0.055em;
+  line-height: 1.18;
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  body.farm:not(.full) #birds .bird-progress {
+    top: 69%;
+  }
+}

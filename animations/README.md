@@ -2,7 +2,7 @@
 
 [Live gallery](https://animations-dev-seven.vercel.app/) · [Demo links and controls](../README.md)
 
-The Next.js App Router serves the gallery and the original exercises. The gallery shows still previews of 23 demos. Next.js rewrites each scene URL to one of two standalone players built with esbuild. The seven motion studies share a player with a **Play all** sequence. The other 16 demos use a player with a seekable timeline. Each player loads in its own document when a visitor opens a scene.
+The Next.js App Router serves the gallery and the original exercises. The gallery shows still previews of 25 demos. Next.js rewrites each scene URL to one of two standalone players built with esbuild. The seven motion studies share a player with a **Play all** sequence. The other 18 demos use a player with a seekable timeline. Each player loads in its own document when a visitor opens a scene.
 
 ## Commands
 
@@ -26,7 +26,7 @@ Run these commands inside `animations/` with Node.js 22 or 24 and npm.
 
 ## Illustrated objects
 
-The [original player](pocket-objects/src/main.js) advances a seekable 12-second clock. Manual mode gives each scene its own state. The [source directory](pocket-objects/src/) holds the editable HTML, styles, JavaScript, shaders and artwork. The seven illustrated objects, calendar, switches and five animated loaders share this player.
+The [original player](pocket-objects/src/main.js) advances a seekable clock. It defaults to 12 seconds, with scene-specific durations in the catalog. Manual mode gives each scene its own state. The [source directory](pocket-objects/src/) holds the editable HTML, styles, JavaScript, shaders and artwork. The seven illustrated objects, calendar, weather dial, switches and six animated loaders share this player.
 
 | Scene | Implementation |
 | --- | --- |
@@ -41,6 +41,10 @@ The [original player](pocket-objects/src/main.js) advances a seekable 12-second 
 ## Liquid Calendar
 
 [Liquid Calendar](pocket-objects/src/calendar.js) overlays 31 native buttons on a canvas. The [motion model](pocket-objects/src/calendar-motion.js) handles date selection and the March 2027 demo. The [contour renderer](pocket-objects/src/calendar-shape.js) traces a shared boundary around neighboring dates as they grow and shrink.
+
+## Weather Dial
+
+The [weather widget](pocket-objects/src/weather.js) places five interactive readings on a rotating scale. [Dial motion](pocket-objects/src/weather-motion.js) keeps the needle fixed while the readings move past it and the temperature rolls to the selected value.
 
 ## Animated switches
 
@@ -70,6 +74,7 @@ For a quick check, open [Bookshelf without controls](http://localhost:3000/books
 
 | Scene | Implementation |
 | --- | --- |
+| [Birds on a Wire](pocket-objects/src/birds.js) | A 9.75-second [flight sequence](pocket-objects/src/bird-motion.js) drives the perches and deflection of the wire. The [bird models](pocket-objects/src/bird-model.js) use articulated wings and [instanced down](pocket-objects/src/down.glsl). |
 | [Runaway Sushi](pocket-objects/src/sushi.js) | Three.js draws the individual rice grains, glazed plates and conveyor. The [catch test](pocket-objects/src/sushi-motion.js) accounts for the time the chopsticks take to close. |
 | [Beam Me Up](pocket-objects/src/ufo.js) | Canvas 2D draws the stars, pasture and tractor beam. The [flight sequence](pocket-objects/src/ufo-motion.js) adapts to the order in which the player chooses the cows. |
 | [Spin Cycle](pocket-objects/src/laundry.js) | A [Three.js washer](pocket-objects/src/laundry-art.js) with a rotating drum and hinged glass door launches a sock. Drag the drum to wind the cycle forward. |

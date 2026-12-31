@@ -1,0 +1,136 @@
+body.farm[data-scene='weather'] {
+  --ink: #151515;
+}
+body.farm[data-scene='weather'] .stage .device.pasture {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  display: grid;
+  place-items: center;
+}
+#weather {
+  container-type: inline-size;
+  width: min(86vw, calc(100dvh - 184px), 65dvh, 560px);
+  aspect-ratio: 472 / 480;
+  color: #111;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  cursor: grab;
+  background: #fff;
+  border-radius: 12%;
+  box-shadow:
+    0 2px 3px #15152203,
+    0 12px 26px -12px #1515220d,
+    0 30px 48px -28px #15152209;
+  font-variant-numeric: tabular-nums;
+  touch-action: none;
+}
+.full #weather {
+  width: min(90vw, 65.56dvh, 700px);
+}
+#weather:active {
+  cursor: grabbing;
+}
+#weather .weather-dial {
+  pointer-events: auto;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.weather-dial svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.weather-dial button {
+  position: absolute;
+  width: 22%;
+  height: 16.5%;
+  border-radius: 6cqw;
+  gap: 5.1cqw;
+  font-size: 6.25cqw;
+  letter-spacing: -0.035em;
+  color: #101010;
+  line-height: 1;
+  font-weight: 400;
+  touch-action: none;
+}
+.weather-dial button svg {
+  position: static;
+  width: 6.45cqw;
+  height: 6.45cqw;
+  flex: none;
+}
+.weather-caption {
+  position: absolute;
+  left: 11.85%;
+  top: 0;
+  width: 43%;
+  height: 100%;
+  pointer-events: none;
+  font-size: 5.88cqw;
+  letter-spacing: -0.015em;
+  font-weight: 400;
+  color: #686868;
+  white-space: nowrap;
+}
+.weather-caption span {
+  position: absolute;
+  left: 0;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+.weather-day {
+  top: 16.4%;
+}
+.weather-city {
+  top: 25%;
+  color: #101010;
+}
+.weather-country {
+  top: 32.9%;
+  font-size: 4.86cqw;
+}
+.weather-condition {
+  top: 57.15%;
+  font-size: 4.86cqw;
+  color: #414141;
+}
+.weather-range {
+  top: 83.9%;
+}
+.weather-degrees {
+  position: absolute;
+  overflow: hidden;
+  left: 11.5%;
+  top: 62.2%;
+  height: 15.4%;
+  width: 21.5%;
+  font-size: 15.5cqw;
+  line-height: 15.6cqw;
+  font-weight: 400;
+  letter-spacing: -0.055em;
+}
+.weather-degrees span {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.weather-degree-mark {
+  position: absolute;
+  left: 33.2%;
+  top: 63%;
+  border: 0.68cqw solid;
+  width: 3.1cqw;
+  height: 3.1cqw;
+  border-radius: 50%;
+}
+#weather .weather-caption,
+#weather .weather-degrees,
+#weather .weather-degree-mark {
+  pointer-events: none;
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  body.farm:not(.full) #weather {
+    width: calc(100dvh - 154px);
+  }
+}
