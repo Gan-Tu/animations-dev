@@ -25,6 +25,7 @@ export const demos = [
   { slug: 'playful-switches', name: 'Playful Switches', tab: 'Faces', field: 'faces', color: '#ddded9' },
   { slug: 'weather-dial', name: 'Weather Dial', tab: 'Weather', field: 'weather', color: '#fafafa' },
   { slug: 'birds-on-a-wire', name: 'Birds on a Wire', tab: 'Birds', field: 'birds', color: '#c0dbfa', duration: 9.75 },
+  { slug: 'windshield-wiper', name: 'Windshield Wiper', tab: 'Wiper', field: 'wiper', color: '#eff1f0', duration: 8.8 },
 ]
 
 // These full-screen studies share a continuous motion player and an optional reel.
@@ -40,13 +41,13 @@ export const studies = [
 
 // Share the homepage order with both mobile pickers. Desktop keyboard shortcuts
 // and the two-device pairing still follow the order of their own player.
-const [tea, pills, camera, claw, paper, island, workout, solar, match, sheep, dog, sushi, ufo, laundry, calendar, faces, weather, birds] = demos
+const [tea, pills, camera, claw, paper, island, workout, solar, match, sheep, dog, sushi, ufo, laundry, calendar, faces, weather, birds, wiper] = demos
 const [passes, path, books, float, boxes, assembly, network] = studies
 export const galleryRows = [
   ['phone', [tea, pills, camera, claw]],
   ['phone', [paper, island, workout, calendar]],
-  ['compact', [solar, match, faces, weather]],
-  ['scene', [passes, books, network]],
+  ['compact', [solar, match, faces, wiper]],
+  ['compact', [weather, passes, books, network]],
   ['compact', [path, float, boxes, assembly]],
   ['compact', [birds, sushi, ufo, laundry]],
   ['wide', [dog, sheep]],

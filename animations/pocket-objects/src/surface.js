@@ -1,14 +1,10 @@
 import * as T from 'three';
+import { randomSequence } from './random.js';
+
+export { randomSequence };
 
 // Use a repeatable tile for fine grain, turbulent flow and flicker. Linear
 // interpolation in the texture sampler keeps the noise continuous in motion.
-export function randomSequence(seed) {
-  return () => {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    return seed / 4294967296;
-  };
-}
-
 function noiseMap() {
   const random = randomSequence(7);
   const bytes = Uint8Array.from({ length: 256 * 256 }, () => random() * 256);

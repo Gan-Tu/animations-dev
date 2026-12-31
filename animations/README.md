@@ -2,7 +2,7 @@
 
 [Live gallery](https://animations-dev-seven.vercel.app/) · [Demo links and controls](../README.md)
 
-The Next.js App Router serves the gallery and the original exercises. The gallery shows still previews of 25 demos. Next.js rewrites each scene URL to one of two standalone players built with esbuild. The seven motion studies share a player with a **Play all** sequence. The other 18 demos use a player with a seekable timeline. Each player loads in its own document when a visitor opens a scene.
+The Next.js App Router serves the gallery and the original exercises. The gallery shows still previews of 26 demos. Next.js rewrites each scene URL to one of two standalone players built with esbuild. The seven motion studies share a player with a **Play all** sequence. The other 19 demos use a player with a seekable timeline. Each player loads in its own document when a visitor opens a scene.
 
 ## Commands
 
@@ -47,6 +47,8 @@ The [original player](pocket-objects/src/main.js) advances a seekable clock. It 
 The [weather widget](pocket-objects/src/weather.js) places five interactive readings on a rotating scale. [Dial motion](pocket-objects/src/weather-motion.js) keeps the needle fixed while the readings move past it and the temperature rolls to the selected value.
 
 ## Animated switches
+
+[Windshield Wiper](pocket-objects/src/wiper.js) uses a [cosine curve](pocket-objects/src/wiper-motion.js) to turn the blade. The [rain layer](pocket-objects/src/wiper-rain.js) calculates when the blade last crossed each droplet so you can scrub the 8.8-second loop in either direction. In [full view](https://animation.gan.dev/windshield-wiper?full), tap the left button for one sweep or **Auto** for repeated sweeps.
 
 [Playful Switches](pocket-objects/src/faces.js) pairs two independent controls with a shared [timeline](pocket-objects/src/faces-motion.js) and [canvas illustrations](pocket-objects/src/faces-art.js). Delete and Undo affect only the animation.
 

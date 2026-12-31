@@ -12,6 +12,7 @@ import './calendar.css';
 import './faces.css';
 import './weather.css';
 import './birds.css';
+import './wiper.css';
 const get = (id) => document.getElementById(id);
 const picker = setupPicker(demos, (index) => navigate(index, false));
 const field = get('field');
@@ -24,7 +25,9 @@ demos.forEach(({ name, tab, field: id }) => {
   const section = field.content.firstElementChild.cloneNode(true);
   section.setAttribute('aria-label', name);
   // Multi-control scenes provide their own native buttons.
-  const host = document.createElement(['calendar', 'faces', 'weather'].includes(id) ? 'div' : 'button');
+  const host = document.createElement(
+    ['calendar', 'faces', 'weather', 'wiper'].includes(id) ? 'div' : 'button',
+  );
   host.className = 'field';
   host.id = id;
   if (host.tagName === 'BUTTON') host.setAttribute('aria-label', 'Take control of ' + name);
@@ -235,6 +238,7 @@ const factories = [
   async () => (await import('./faces.js')).createFaces(get('faces'), opts(15)),
   async () => (await import('./weather.js')).createWeather(get('weather'), opts(16)),
   async () => (await import('./birds.js')).createBirdLoader(get('birds'), opts(17)),
+  async () => (await import('./wiper.js')).createWiper(get('wiper'), opts(18)),
 ];
 
 async function loadScene(i) {

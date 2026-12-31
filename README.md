@@ -1,6 +1,6 @@
 # Animations
 
-[Open the gallery](https://animation.gan.dev/) to explore 25 interactive demos and eight CSS exercises. Try the illustrated objects, calendar, weather dial and switches, watch seven motion studies and take control of six animated loaders.
+[Open the gallery](https://animation.gan.dev/) to explore 26 interactive demos and eight CSS exercises. Try the illustrated objects, calendar, weather dial and switches, watch seven motion studies and take control of six animated loaders.
 
 [![Animation gallery with a teacup, a pill organizer, an instant camera, a claw machine and the motion studies](docs/gallery.jpg)](https://animations-dev-seven.vercel.app/)
 
@@ -32,13 +32,14 @@ Drag the [Weather Dial](https://animation.gan.dev/weather-dial) up or down, scro
 
 ## Animated switches
 
-All three demos support **Full view**. Solar Switch and Matchstick use WebGL 2 and respond to taps, swipes and arrow keys.
+All four demos support **Full view**. Solar Switch and Matchstick use WebGL 2 and respond to taps, swipes and arrow keys.
 
 | Open a demo | Try this |
 | --- | --- |
 | [Solar Switch](https://animations-dev-seven.vercel.app/solar-switch) | Collapse the sun into a black hole, then bring it back in a swirl of sparks. |
 | [Matchstick](https://animations-dev-seven.vercel.app/matchstick) | Strike the match to the right. Tap again to blow it out and watch the smoke curl away. |
 | [Playful Switches](https://animation.gan.dev/playful-switches) | Tap the sleepy face to tuck it in. Hold **Delete** on the second control for two seconds. Release early to see its relief, or choose **Undo** to bring it back. |
+| [Windshield Wiper](https://animation.gan.dev/windshield-wiper) | Tap the left button for one sweep. Turn on **Auto** to keep wiping as the rain returns. Use Tab and Enter or Space to operate either button. |
 
 ## Motion studies
 
@@ -103,6 +104,8 @@ npm run dev
 Visit [localhost:3000](http://localhost:3000). See the [development guide](animations/README.md) for the source layout, tests and production build.
 
 ## Credits
+
+Windshield Wiper takes inspiration from [Mayank Kinger’s animation](https://x.com/kingermayank/status/2137216945845858626), [shared by @guanmo_ai](https://x.com/guanmo_ai/status/2138424901740724710).
 
 Birds on a Wire takes inspiration from [Ziang’s loading animation](https://x.com/angzi0520/status/2138318136650985974). Weather Dial is based on [@uiux_hamad’s weather widget](https://x.com/uiux_hamad/status/2138219109267681578).
 

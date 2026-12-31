@@ -1,0 +1,48 @@
+body.farm[data-scene='wiper'] {
+  --ink: #222529;
+  background: radial-gradient(circle at 50% 35%, #f3f5f4, var(--paper) 58%, #eceeed);
+}
+body.farm[data-scene='wiper'] .stage .device.pasture {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  display: grid;
+  place-items: center;
+}
+#wiper {
+  width: min(78vw, 67.7dvh, calc(100dvh - 191px), 610px);
+  aspect-ratio: 256 / 232;
+  cursor: default;
+}
+.full #wiper {
+  width: min(80vw, 67.7dvh, 840px);
+}
+/* Leave space outside the housing for its shadow and the demo pointer. */
+.wiper-unit canvas {
+  position: absolute;
+  left: -15.625%;
+  top: -17.2414%;
+  width: 131.25%;
+  height: 134.4828%;
+}
+.wiper-unit button {
+  position: absolute;
+  top: 65.5172%;
+  left: 7.03125%;
+  width: 41.40625%;
+  height: 25.8621%;
+  border-radius: 21% / 37%;
+  pointer-events: auto;
+  outline-offset: 1px;
+}
+.wiper-unit button[role='switch'] {
+  left: 51.5625%;
+}
+.wiper-unit button:focus-visible {
+  outline: 2px solid #bbdbff;
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  body.farm:not(.full) #wiper {
+    width: min(72vw, calc(100dvh - 143px));
+  }
+}
